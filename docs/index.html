@@ -452,8 +452,7 @@
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.85);
       display: flex;
       align-items: flex-start;
       justify-content: center;
@@ -1424,7 +1423,7 @@
             <a href="https://payments.cashfree.com/forms/A-OBD-C3" target="_parent">
               <div class="button-container" style="background: #000; margin: 0 auto;">
                 <div>
-                  <img src="https://cashfreelogo.cashfree.com/assets_images/cfbrand/cf_logo.svg" alt="logo" class="logo-container">
+                  <img src="images/cashfree-logo.svg" alt="logo" class="logo-container">
                 </div>
                 <div class="text-container">
                   <div style="font-family: Arial; color: #fff; margin-bottom: 5px; font-size: 14px;">
@@ -1432,7 +1431,7 @@
                   </div>
                   <div style="font-family: Arial; color: #fff; font-size: 10px;">
                       <span>Powered By Cashfree</span>
-                      <img src="https://cashfreelogo.cashfree.com/assets_images/cfbrand/cf_logo.svg" alt="logo" class="seconday-logo-container">
+                      <img src="images/cashfree-logo.svg" alt="logo" class="seconday-logo-container">
                   </div>
                 </div>
               </div>
@@ -1473,7 +1472,7 @@
             <a href="https://payments.cashfree.com/forms/A-OBD-WROOM" target="_parent">
               <div class="button-container" style="background: #000; margin: 0 auto;">
                 <div>
-                  <img src="https://cashfreelogo.cashfree.com/assets_images/cfbrand/cf_logo.svg" alt="logo" class="logo-container">
+                  <img src="images/cashfree-logo.svg" alt="logo" class="logo-container">
                 </div>
                 <div class="text-container">
                   <div style="font-family: Arial; color: #fff; margin-bottom: 5px; font-size: 14px;">
@@ -1481,7 +1480,7 @@
                   </div>
                   <div style="font-family: Arial; color: #fff; font-size: 10px;">
                       <span>Powered By Cashfree</span>
-                      <img src="https://cashfreelogo.cashfree.com/assets_images/cfbrand/cf_logo.svg" alt="logo" class="seconday-logo-container">
+                      <img src="images/cashfree-logo.svg" alt="logo" class="seconday-logo-container">
                   </div>
                 </div>
               </div>
@@ -1559,6 +1558,7 @@
   <script>
     function closeThankYouModal() {
       document.getElementById('thankYouModal').classList.remove('active');
+      window.AOBD_FX.set(false);
     }
 
     function handlePaymentSuccess() {
@@ -1571,6 +1571,7 @@
           const orderModal = document.getElementById('orderModal');
           if (orderModal) orderModal.classList.remove('active');
 
+          window.AOBD_FX.set(true);
           thankYouModal.classList.add('active');
           // Clean up the query string so refresh doesn't re-trigger
           window.history.replaceState(null, null, window.location.pathname);
@@ -1685,10 +1686,10 @@
 
     function openOrderModal() {
       const btn = event.currentTarget;
-      zapButton(btn, () => {
-        orderModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      });
+      orderModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      window.AOBD_FX.set(true);
+      zapButton(btn); // decorative; no longer delays the modal by 500ms
     }
     function selectVersion(v) {
       document.getElementById('versionPicker').style.display = 'none';
@@ -1703,14 +1704,36 @@
     function openUpdateModal() {
       updateModal.classList.add('active');
       document.body.style.overflow = 'hidden';
+      window.AOBD_FX.set(true);
     }
     function closeModal() {
       orderModal.classList.remove('active');
       updateModal.classList.remove('active');
       document.body.style.overflow = '';
+      window.AOBD_FX.set(false);
       backToVersions();
     }
     // Background click-to-close removed to prevent accidental closure during payment.
+  </script>
+
+  <!-- Shared pause switch for the two full-screen canvases.
+       Both of them repaint every frame. Leaving them running underneath an
+       open modal is what made the order flow feel heavy. -->
+  <script>
+    window.AOBD_FX = (function () {
+      var subs = [];
+      var paused = false;
+      return {
+        isPaused: function () { return paused; },
+        onPause: function (fn) { subs.push(fn); fn(paused); },
+        set: function (v) {
+          v = !!v;
+          if (v === paused) return;
+          paused = v;
+          for (var i = 0; i < subs.length; i++) subs[i](v);
+        }
+      };
+    })();
   </script>
 
   <!-- Fairy Dust Cursor (Vanilla JS Port of the React Code) -->
@@ -1784,13 +1807,27 @@
         particles = particles.filter(p => p.lifeSpan > 0.1);
       }
 
+      let rafId = null;
       function animate() {
         updateParticles();
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
       }
-      animate();
+      function startFx() {
+        if (rafId === null) {
+          canvas.style.display = 'block';
+          animate();
+        }
+      }
+      function stopFx() {
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        particles = [];
+        context.clearRect(0, 0, width, height);
+        canvas.style.display = 'none';
+      }
+      window.AOBD_FX.onPause(function (paused) { paused ? stopFx() : startFx(); });
 
       function handleMove(x, y) {
+        if (window.AOBD_FX.isPaused()) return;
         const distance = Math.hypot(x - lastPos.x, y - lastPos.y);
         if (distance > 2) {
           for (let i = 0; i < particleCount; i++) {
@@ -1929,10 +1966,13 @@
              ctx.fill();
           }
         }
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
       }
-      
-      requestAnimationFrame(animate);
+
+      let rafId = null;
+      function startFx() { if (rafId === null) animate(); }
+      function stopFx() { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } }
+      window.AOBD_FX.onPause(function (paused) { paused ? stopFx() : startFx(); });
     })();
   </script>
   <script type="application/ld+json">
