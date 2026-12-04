@@ -13,12 +13,12 @@
   <meta property="og:locale" content="en_IN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="A-OBD — Ather Diagnostic Tool & Battery Health Checker">
-  <meta property="og:description" content="Check your Ather's real battery health (SOH), per-cell data, charger info, live charts &amp; offline logging — for every Ather, Gen 1 onwards. 100% plug &amp; play, open source.">
+  <meta property="og:description" content="Check your Ather's real battery health (SOH), per-cell data, charger info, faults, live charts &amp; offline logging — for every Ather, Gen 1 onwards. Now on v6 with browser OTA updates. 100% plug &amp; play, open source.">
   <meta property="og:url" content="https://a-obd.in/">
   <meta property="og:image" content="https://a-obd.in/images/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A-OBD — Ather Diagnostic Tool & Battery Health Checker">
-  <meta name="twitter:description" content="Check your Ather's real battery health, per-cell data, charger info, live charts &amp; offline logging.">
+  <meta name="twitter:description" content="Check your Ather's real battery health, per-cell data, charger info, faults, live charts &amp; offline logging. Now on v6 with browser OTA updates.">
   <meta name="twitter:image" content="https://a-obd.in/images/hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,6 +279,43 @@
       content: '→';
       color: var(--primary);
       font-weight: bold;
+    }
+
+    /* What's new in v6 banner */
+    .v6-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.10), rgba(203, 213, 225, 0.04));
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      border-radius: 16px;
+    }
+    .v6-pill {
+      flex: none;
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #4ade80;
+      color: #06210f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .v6-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .v6-note p strong { color: var(--text); }
+    @media (max-width: 560px) {
+      .v6-note { flex-direction: column; gap: 10px; padding: 16px; }
     }
 
     /* Action Grid - The Selling Point */
@@ -1009,7 +1046,7 @@
     <div class="badges">
       <div class="badge">100% Plug & Play</div>
       <div class="badge">Open Source</div>
-      <div class="badge">Now on V5</div>
+      <div class="badge">Now on V6</div>
     </div>
     <h1><span class="h1-lockup"><img class="header-logo" src="images/logo-mark.webp" alt="" aria-hidden="true" width="120" height="120" fetchpriority="high"><span class="sr-only">A</span><span class="h1-word">-OBD</span></span><span class="header-sub">Pre-Assembled Plug &amp; Play OBD Reader for Ather 450X, 450S, 450 Plus, Apex, Rizta &amp; Gen 1&ndash;3 — Check Real Battery Health (SOH) at Home</span></h1>
     <div class="header-btn-wrap">
@@ -1074,7 +1111,12 @@
   <div class="section" id="features" style="scroll-margin-top: 80px;">
     <h2 class="section-title animate-on-scroll">Unlock Hidden <span>Telemetry</span></h2>
     <p class="section-subtitle animate-on-scroll">Comprehensive real-time insights delivered directly to your device.</p>
-    
+
+    <div class="v6-note animate-on-scroll">
+      <span class="v6-pill">New in v6</span>
+      <p><strong>Faults tab</strong> with all 22 body-module fault bits, <strong>Motion Sensor</strong> (roll, pitch, yaw &amp; accelerometer), <strong>VIN &amp; Scooter ID</strong>, park assist, BMS board diagnostics, the full <strong>charger handshake</strong>, motor-controller temp/RPM, module uptimes, <strong>browser OTA updates</strong>, <strong>S3 offline logging</strong>, and corrected left/right indicators.</p>
+    </div>
+
     <div class="features">
       <div class="feature-card animate-on-scroll delay-1">
         <h3>Battery Diagnostics</h3>
@@ -1085,6 +1127,8 @@
           <li>Live Pack Voltage Monitoring</li>
           <li>Voltage Imbalance Detection</li>
           <li>Per Cell Info including Voltage &amp; SoH</li>
+          <li>BMS Board Diagnostics — VREF2/3, MOSFET &amp; AFE rails</li>
+          <li>Battery Module Uptime</li>
         </ul>
       </div>
       <div class="feature-card animate-on-scroll delay-2">
@@ -1096,6 +1140,8 @@
           <li>Instant CAN-bus Data Processing</li>
           <li>Forced &amp; Smart Eco Status</li>
           <li>Motor Temperature &amp; Current</li>
+          <li>Motor-Controller RPM &amp; MCU Temperature</li>
+          <li>Motion Sensor — Roll, Pitch, Yaw &amp; Accelerometer</li>
         </ul>
       </div>
       <div class="feature-card animate-on-scroll delay-3">
@@ -1106,6 +1152,8 @@
           <li>Kill Switch &amp; Start Button State</li>
           <li>Indicators &amp; High-Beam State</li>
           <li>Storage Switch Sensors</li>
+          <li>Park Assist A/B &amp; Navigation Joystick</li>
+          <li>Corrected Left/Right Indicator Bits</li>
         </ul>
       </div>
       <div class="feature-card animate-on-scroll delay-1">
@@ -1119,6 +1167,8 @@
           <li>Charger Connected Status</li>
           <li>Charger Locks [experimental]</li>
           <li>Charger Fans [experimental]</li>
+          <li>Full Charger Handshake — Mode, UID, ACK/NACK &amp; FW</li>
+          <li>Current Reference, Do-CV &amp; Charge SoC Limit</li>
         </ul>
       </div>
       <div class="feature-card animate-on-scroll delay-2">
@@ -1130,8 +1180,10 @@
           <li>Charge Cell Rule, Rate Limit &amp; Post Quantization</li>
           <li>SoE, SoC EKF &amp; Max SoC</li>
           <li>Min SoC Estimate &amp; Min V1/V2 Estimates</li>
-          <li>Odometer &amp; Firmware Versions (BMS, BCM, GTW, Motor)</li>
+          <li>Odometer &amp; Firmware Versions (BMS, Body, GTW, Motor)</li>
           <li>BIN ID</li>
+          <li>VIN &amp; Scooter ID</li>
+          <li>Module Uptimes &amp; Diagnostic-Frame Age</li>
         </ul>
       </div>
       <div class="feature-card animate-on-scroll delay-3">
@@ -1139,11 +1191,24 @@
         <ul>
           <li>Live Chart — Record Any Signal for 45s &amp; Export CSV</li>
           <li>49 Selectable Signals</li>
-          <li>Offline Logging — Up to 1 Hour On-Device (WROOM)</li>
+          <li>Offline Logging — Up to 1 Hour On-Device (WROOM &amp; S3)</li>
           <li>No Phone Needed While Logging Offline</li>
           <li>8 Logged Signals: Voltage, SoC, Motor Temp, Range, Mode, Current, RPM &amp; Odometer</li>
           <li>Multi-Line Charts: Battery, Motor, Distance &amp; Ride Mode</li>
           <li>CSV Export from Browser</li>
+          <li>Browser OTA Updates — Flash a .bin over Wi-Fi</li>
+        </ul>
+      </div>
+      <div class="feature-card animate-on-scroll delay-1">
+        <h3>Faults &amp; Diagnostics</h3>
+        <ul>
+          <li>Dedicated Faults Tab — 22 Body-Module Fault Bits</li>
+          <li>Grouped: Module Health, Lights, Indicators &amp; Charging Solenoid</li>
+          <li>Live OK / FAULT Status per Bit</li>
+          <li>Active Fault Count &amp; Red Tab Alert</li>
+          <li>Motion Sensor: Roll, Pitch, Yaw &amp; Accelerometer</li>
+          <li>Module Uptimes &amp; Diagnostic Heartbeat Age</li>
+          <li>Shows &ldquo;waiting for data&rdquo; until a frame arrives — no fake clear</li>
         </ul>
       </div>
     </div>
@@ -1257,7 +1322,7 @@
     <h2 class="section-title" style="font-size: 28px; margin-bottom: 25px;">Ather Battery Health Check at Home</h2>
     <div style="max-width: 780px; margin: 0 auto; text-align: left; color: var(--muted); font-size: 16px; line-height: 1.8;">
       <p style="margin: 0 0 18px;">Want to check your Ather battery health at home? The Ather app shows your charge and range, and since August 2026 it also shows <a href="true-health.html" style="color: var(--primary);">Ather True Health</a> — a score out of five for scooters three years or older. What it still does not give you is the number owners actually want: the battery's real <strong style="color: var(--text);">State of Health (SOH)</strong>. Service centres can read it over the scooter's CAN bus, but most owners are never shown the percentage. A-OBD changes that — this tiny plug &amp; play OBD diagnostic tool connects to your scooter's diagnostic port and works as a battery health checker, showing your true SOH in minutes, without a service centre visit.</p>
-      <p style="margin: 0 0 18px;">It goes beyond a single SOH number. A-OBD reads <strong style="color: var(--text);">every cell in the pack</strong> — per-cell voltage, charge and temperatures — so you can spot <strong style="color: var(--text);">cell imbalance</strong> early, the warning sign that shows up as uneven range drop long before a full failure. You also get charger input/output, motor temperature, odometer, drive modes and 40+ more live values, plus live charting and offline logging on the WROOM version.</p>
+      <p style="margin: 0 0 18px;">It goes beyond a single SOH number. A-OBD reads <strong style="color: var(--text);">every cell in the pack</strong> — per-cell voltage, charge and temperatures — so you can spot <strong style="color: var(--text);">cell imbalance</strong> early, the warning sign that shows up as uneven range drop long before a full failure. You also get charger input/output, motor temperature, odometer, drive modes and 40+ more live values, plus live charting, offline logging on the WROOM and S3, and a full faults &amp; diagnostics view.</p>
       <p style="margin: 0 0 18px;">Why does it matter? Ather's battery warranty guarantees the pack stays at or above <strong style="color: var(--text);">70% SOH</strong> during the cover period — knowing your real number helps you act early, back up a warranty claim, or value your scooter fairly on resale. And if the number turns out low, our guide to <a href="blog/ather-battery-replacement-cost.html" style="color: var(--primary);">Ather battery replacement cost</a> explains what a new pack or a cell-level repair actually runs to. It's 100% plug &amp; play (no wires to cut), fully open source, and built by the community for Ather owners.</p>
       <p style="margin: 0 0 18px;"><strong style="color: var(--text);">Every Ather model is supported — including Gen 1, Gen 1.5, Gen 2 and Gen 3.</strong> Whether you ride an Ather 450X, Ather 450S, Ather 450 Plus, Ather 450 Apex or an Ather Rizta Z, Rizta S or Rizta X — with the 2.9 kWh or the 3.7 kWh battery — the process is the same. Checking an Ather 450X battery health at home, doing a Rizta battery health check before buying second-hand, or hunting down a cell imbalance on a 450S all take three steps: plug in, connect, read. Our full <a href="guide.html" style="color: var(--primary);">Ather battery health check guide</a> walks through every step with photos and what the numbers mean.</p>
     </div>
@@ -1266,6 +1331,10 @@
   <div class="section animate-on-scroll" style="padding-top: 20px; padding-bottom: 80px;">
     <h2 class="section-title" style="font-size: 28px; margin-bottom: 30px;">Frequently Asked Questions</h2>
     <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What's new in v6?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>v6 adds a dedicated <strong>Faults</strong> tab with all 22 body-module fault bits grouped into module health, lights, indicators and charging solenoid, plus live <strong>Motion Sensor</strong> data (roll, pitch, yaw and accelerometer). It also adds vehicle identity (VIN &amp; Scooter ID), park assist, BMS board diagnostics, the full charger handshake, motor-controller temperature and RPM, module uptimes, <strong>browser OTA updates</strong> over Wi-Fi, offline logging on the S3, and a fix for the swapped left/right indicator bits.</p></div>
+      </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Does it harm the vehicle or void my warranty?<span class="faq-icon">+</span></button>
         <div class="faq-a"><p>Absolutely not. A-OBD is a purely passive reader — it only listens to incoming CAN data and never transmits commands or changes anything. You don't splice or cut any wires, so it works exactly like a standard OBD-II car scanner and will not void your warranty.</p></div>
@@ -1511,18 +1580,20 @@
           <a href="https://github.com/Jason2866/ESP_Flasher/releases" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">macOS / Linux</a>
         </div>
         <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">2. The .bin firmware file for your version:</p>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px;">
-          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v5/c3-v5.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">C3 V5</a>
-          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v5/wroom-v5.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">WROOM/S1 V5</a>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/c3-v6.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">C3 V6</a>
+          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/wroom-v6.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">WROOM/S1 V6</a>
+          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/s3-v6.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">S3 V6</a>
         </div>
+        <p style="margin: 0 0 25px; color: var(--muted); font-size: 13px;">Already on v6? You can also update wirelessly from the <strong style="color: var(--text);">Update</strong> tab in the dashboard over Wi-Fi — no cable needed.</p>
 
         <strong style="display: block; font-size: 18px; color: var(--text); margin-bottom: 10px;">Update Steps</strong>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">1. Download the ESP Flasher Tool and the correct .bin file for your version (C3 or WROOM).</p>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">1. Download the ESP Flasher Tool and the correct .bin file for your version (C3, WROOM or S3).</p>
         <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">2. Connect your A-OBD to the PC/laptop with a USB data cable.</p>
         <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">3. Open ESP Flasher and select the COM port your A-OBD is connected to.</p>
         <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">4. Select the downloaded .bin file and start flashing. Wait for it to complete.</p>
         <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">5. Unplug and reconnect the device. Connect to the A-OBD WiFi and open 192.168.4.1.</p>
-        <p style="margin: 8px 0 20px; color: #e8a040; font-size: 13px; font-weight: 600;">&#9888;&#65039; Flash the wrong version's file and the device won't work &mdash; double-check C3 vs WROOM.</p>
+        <p style="margin: 8px 0 20px; color: #e8a040; font-size: 13px; font-weight: 600;">&#9888;&#65039; Flash the wrong version's file and the device won't work &mdash; double-check your board (C3 / WROOM / S3).</p>
 
         <strong style="display: block; font-size: 18px; color: var(--text); margin-bottom: 10px;">Watch: Flashing Walkthrough</strong>
         <video controls preload="none" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 25px;" src="images/flashing-setup.mp4"><track kind="captions" src="images/flashing-captions.vtt" srclang="en" label="English" default></video>
