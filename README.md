@@ -1,11 +1,11 @@
-# A OBD & Diagnostic Reader v5
+# A OBD & Diagnostic Reader v6
 
 [![Star on GitHub](https://img.shields.io/badge/⭐_Star_This_Project_on_GitHub-gray?style=for-the-badge&logo=github)](https://github.com/SAM0-0/ATHER-OBD-READER)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/sam0_0)
 
 A passive, open-source OBD data reader for Ather electric scooters. This device reads real-time CAN bus data directly from the scooter's BMS (Battery Management System), allowing owners and technicians to monitor actual battery health, cell imbalance, switch statuses, per-cell information, Charging information and more experimental values. 
 
-**What's new in v5:** Nine new CAN values (controller temp, throttle output, humidity, ambient temp, PDU voltage, max/min cell SoH), a brand new **Extra** tab with 26 more battery and vehicle values by Kukun, per-cell SoC in Cell Info, **Live Chart** (45s CSV export), and **Offline Logging** on WROOM by Dhruv (1 hour, no phone needed).
+**What's new in v6:** A new Faults tab with 22 grouped fault bits, Motion Sensor (roll/pitch/yaw + accelerometer), VIN & Scooter ID, park assist, BMS diagnostics, full charger handshake, motor-controller temp/RPM, module uptimes, browser OTA updates, S3 offline logging, and a fix for the swapped left/right indicators.
 
 ---
 
@@ -137,6 +137,7 @@ Once connections are done connect it to port in the boot :
 *   **More Information:** Charger locks, Dashboard fan status, Smart and Forced Eco Status, Charger Fan info, Motor current, Temperature and Cell balancing bug fixes [Some are experimental values]. [Added in V4]
 *   **More Information:** Pdu voltages, Throttle info, max-min soh, humidity and temps and 45 second logging added [Added in V5]
 *   **Extra Information:** cell temps, odo meter, firmware versions, battery id, temps , per cell SOC, and Offline logging up to an hour [Added By Community]. [Added in V5]
+*    **Fault codes Information:** Now it can manage and show faault codes present in scooter its still passive and does not send aany daata to scooter, also, new UI and new yaw and pitch and aangle values as well.
 *   **More features in active development!**
 
 ----
