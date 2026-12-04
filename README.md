@@ -67,9 +67,10 @@ You can build this using either an ESP32/WROOM or an ESP32-C3. **Please choose b
     *   [Download for Windows (.zip)](https://github.com/Jason2866/ESP_Flasher/releases/download/v4.5.1/ESP-Flasher-Windows.zip)
     *   [Download for macOS / Linux](https://github.com/Jason2866/ESP_Flasher/releases)
 *   The `.bin` firmware file (located in this repository).
-    *   [Download it here - C3 V5](https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v5/c3-v5.bin)
-    *   [Download it here - S3 V5](https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v5/s3-v5.bin)
-    *   [Download it here - WROOM/S1 V5](https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v5/wroom-v5.bin)
+    *   [Download it here - C3 V6](https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/c3-v6.bin)
+    *   [Download it here - S3 V6](https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/s3-v6.bin)
+    *   [Download it here - WROOM/S1 V6](https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/wroom-v6.bin)
+    *   Older v5 builds remain available in the [`v5/`](https://github.com/SAM0-0/ATHER-OBD-READER/tree/main/v5) folder.
 
 
 ---
