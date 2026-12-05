@@ -26,18 +26,18 @@ If you don't want to deal with wiring, flashing, or soldering, I am building ful
 
 <p align="left"> <b> ** DEMO OF HOW IT LOOKS ** </b></p>
 <p align="center">
-<img src="images/demo0.png" alt="A-OBD BMS dashboard" width="280" />
-<img src="images/demo1.png" alt="A-OBD cell voltages" width="280" />
-<img src="images/demo2.png" alt="A-OBD pack and BMS temperatures" width="280" />
-<img src="images/demo3.png" alt="A-OBD motor and drivetrain" width="280" />
-<img src="images/demo4.png" alt="A-OBD rider inputs and sensors" width="280" />
-<img src="images/demo5.png" alt="A-OBD faults tab" width="280" />
-<img src="images/demo6.png" alt="A-OBD live signal chart" width="280" />
-<img src="images/demo7.png" alt="A-OBD live chart with CSV export" width="280" />
-<img src="images/demo8.png" alt="A-OBD distance and ride mode chart" width="280" />
-<img src="images/demo9.png" alt="A-OBD firmware update" width="280" />
-<img src="images/demo10.png" alt="A-OBD charger telemetry" width="280" />
-<img src="images/demo11.png" alt="A-OBD extra vehicle data" width="280" />
+<img src="images/demo0.png" alt="A-OBD BMS dashboard" height="320" />
+<img src="images/demo1.png" alt="A-OBD cell voltages" height="320" />
+<img src="images/demo2.png" alt="A-OBD pack and BMS temperatures" height="320" />
+<img src="images/demo3.png" alt="A-OBD motor and drivetrain" height="320" />
+<img src="images/demo4.png" alt="A-OBD rider inputs and sensors" height="320" />
+<img src="images/demo5.png" alt="A-OBD faults tab" height="320" />
+<img src="images/demo6.png" alt="A-OBD live signal chart" height="320" />
+<img src="images/demo7.png" alt="A-OBD live chart with CSV export" height="320" />
+<img src="images/demo8.png" alt="A-OBD distance and ride mode chart" height="320" />
+<img src="images/demo9.png" alt="A-OBD firmware update" height="320" />
+<img src="images/demo10.png" alt="A-OBD charger telemetry" height="320" />
+<img src="images/demo11.png" alt="A-OBD extra vehicle data" height="320" />
 </p>
 
 ---
