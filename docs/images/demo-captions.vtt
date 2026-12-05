@@ -1,7 +1,22 @@
 WEBVTT
 
-00:00.000 --> 00:06.000
-A-OBD live dashboard demo — battery health, cells and charger data
+00:00.000 --> 00:12.000
+A-OBD v6 dashboard: battery State of Health, pack voltage and current at a glance
 
-00:06.000 --> 00:12.000
-A-OBD open source OBD reader for Ather scooters
+00:12.000 --> 00:26.000
+Cells tab: per-cell voltages, cell imbalance and the full voltage profile
+
+00:26.000 --> 00:38.000
+Pack and BMS temperatures, from the cell sensors to the sense resistor
+
+00:38.000 --> 00:50.000
+Motor and drivetrain data, plus rider inputs and sensor states
+
+00:50.000 --> 01:02.000
+Faults tab: module health, active faults and fault codes
+
+01:02.000 --> 01:14.000
+Live charts for any signal, with CSV export for offline analysis
+
+01:14.000 --> 01:26.000
+Distance and ride-mode charts, firmware update, charger telemetry and extra vehicle data
