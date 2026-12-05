@@ -1,8 +1,20 @@
 {
-  "generated": "2026-11-19",
+  "generated": "2026-12-06",
   "source": "Google Form submissions, self-reported by Ather owners",
-  "count": 6,
+  "count": 7,
   "entries": [
+    {
+      "name": "Nagarjuna",
+      "model": "450X",
+      "pack": null,
+      "odometerKm": 34000,
+      "ageMonths": 60,
+      "soh": 89.3,
+      "imbalanceMv": 3.2,
+      "soc": 45.0,
+      "notes": null,
+      "submitted": "2026-11-24"
+    },
     {
       "name": null,
       "model": "450 (Gen 1)",
