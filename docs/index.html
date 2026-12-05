@@ -1114,7 +1114,7 @@
 
     <div class="v6-note animate-on-scroll">
       <span class="v6-pill">New in v6</span>
-      <p><strong>Faults tab</strong> with all 22 body-module fault bits, <strong>Motion Sensor</strong> (roll, pitch, yaw &amp; accelerometer), <strong>VIN &amp; Scooter ID</strong>, park assist, BMS board diagnostics, the full <strong>charger handshake</strong>, motor-controller temp/RPM, module uptimes, <strong>browser OTA updates</strong>, <strong>S3 offline logging</strong>, and corrected left/right indicators.</p>
+      <p><strong>Faults tab</strong> with all 22 body-module fault bits, <strong>Motion Sensor</strong> (roll, pitch, yaw &amp; accelerometer), <strong>VIN &amp; Scooter ID</strong>, park assist, BMS board diagnostics, the full <strong>charger handshake</strong>, motor-controller temp/RPM, module uptimes, <strong>browser OTA updates</strong>, and corrected left/right indicators.</p>
     </div>
 
     <div class="features">
@@ -1191,7 +1191,7 @@
         <ul>
           <li>Live Chart — Record Any Signal for 45s &amp; Export CSV</li>
           <li>49 Selectable Signals</li>
-          <li>Offline Logging — Up to 1 Hour On-Device (WROOM &amp; S3)</li>
+          <li>Offline Logging — Up to 1 Hour On-Device (WROOM)</li>
           <li>No Phone Needed While Logging Offline</li>
           <li>8 Logged Signals: Voltage, SoC, Motor Temp, Range, Mode, Current, RPM &amp; Odometer</li>
           <li>Multi-Line Charts: Battery, Motor, Distance &amp; Ride Mode</li>
@@ -1322,7 +1322,7 @@
     <h2 class="section-title" style="font-size: 28px; margin-bottom: 25px;">Ather Battery Health Check at Home</h2>
     <div style="max-width: 780px; margin: 0 auto; text-align: left; color: var(--muted); font-size: 16px; line-height: 1.8;">
       <p style="margin: 0 0 18px;">Want to check your Ather battery health at home? The Ather app shows your charge and range, and since August 2026 it also shows <a href="true-health.html" style="color: var(--primary);">Ather True Health</a> — a score out of five for scooters three years or older. What it still does not give you is the number owners actually want: the battery's real <strong style="color: var(--text);">State of Health (SOH)</strong>. Service centres can read it over the scooter's CAN bus, but most owners are never shown the percentage. A-OBD changes that — this tiny plug &amp; play OBD diagnostic tool connects to your scooter's diagnostic port and works as a battery health checker, showing your true SOH in minutes, without a service centre visit.</p>
-      <p style="margin: 0 0 18px;">It goes beyond a single SOH number. A-OBD reads <strong style="color: var(--text);">every cell in the pack</strong> — per-cell voltage, charge and temperatures — so you can spot <strong style="color: var(--text);">cell imbalance</strong> early, the warning sign that shows up as uneven range drop long before a full failure. You also get charger input/output, motor temperature, odometer, drive modes and 40+ more live values, plus live charting, offline logging on the WROOM and S3, and a full faults &amp; diagnostics view.</p>
+      <p style="margin: 0 0 18px;">It goes beyond a single SOH number. A-OBD reads <strong style="color: var(--text);">every cell in the pack</strong> — per-cell voltage, charge and temperatures — so you can spot <strong style="color: var(--text);">cell imbalance</strong> early, the warning sign that shows up as uneven range drop long before a full failure. You also get charger input/output, motor temperature, odometer, drive modes and 40+ more live values, plus live charting, offline logging on the WROOM, and a full faults &amp; diagnostics view.</p>
       <p style="margin: 0 0 18px;">Why does it matter? Ather's battery warranty guarantees the pack stays at or above <strong style="color: var(--text);">70% SOH</strong> during the cover period — knowing your real number helps you act early, back up a warranty claim, or value your scooter fairly on resale. And if the number turns out low, our guide to <a href="blog/ather-battery-replacement-cost.html" style="color: var(--primary);">Ather battery replacement cost</a> explains what a new pack or a cell-level repair actually runs to. It's 100% plug &amp; play (no wires to cut), fully open source, and built by the community for Ather owners.</p>
       <p style="margin: 0 0 18px;"><strong style="color: var(--text);">Every Ather model is supported — including Gen 1, Gen 1.5, Gen 2 and Gen 3.</strong> Whether you ride an Ather 450X, Ather 450S, Ather 450 Plus, Ather 450 Apex or an Ather Rizta Z, Rizta S or Rizta X — with the 2.9 kWh or the 3.7 kWh battery — the process is the same. Checking an Ather 450X battery health at home, doing a Rizta battery health check before buying second-hand, or hunting down a cell imbalance on a 450S all take three steps: plug in, connect, read. Our full <a href="guide.html" style="color: var(--primary);">Ather battery health check guide</a> walks through every step with photos and what the numbers mean.</p>
     </div>
@@ -1333,7 +1333,7 @@
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">What's new in v6?<span class="faq-icon">+</span></button>
-        <div class="faq-a"><p>v6 adds a dedicated <strong>Faults</strong> tab with all 22 body-module fault bits grouped into module health, lights, indicators and charging solenoid, plus live <strong>Motion Sensor</strong> data (roll, pitch, yaw and accelerometer). It also adds vehicle identity (VIN &amp; Scooter ID), park assist, BMS board diagnostics, the full charger handshake, motor-controller temperature and RPM, module uptimes, <strong>browser OTA updates</strong> over Wi-Fi, offline logging on the S3, and a fix for the swapped left/right indicator bits.</p></div>
+        <div class="faq-a"><p>v6 adds a dedicated <strong>Faults</strong> tab with all 22 body-module fault bits grouped into module health, lights, indicators and charging solenoid, plus live <strong>Motion Sensor</strong> data (roll, pitch, yaw and accelerometer). It also adds vehicle identity (VIN &amp; Scooter ID), park assist, BMS board diagnostics, the full charger handshake, motor-controller temperature and RPM, module uptimes, <strong>browser OTA updates</strong> over Wi-Fi, and a fix for the swapped left/right indicator bits.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Does it harm the vehicle or void my warranty?<span class="faq-icon">+</span></button>
@@ -1573,27 +1573,35 @@
       <div style="text-align: left;">
         <h3 style="margin-bottom: 25px;">How to Update A-OBD</h3>
 
-        <strong style="display: block; font-size: 18px; color: var(--text); margin-bottom: 10px;">Software Requirements</strong>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">1. ESP Flasher Tool:</p>
+        <strong style="display: block; font-size: 18px; color: var(--text); margin-bottom: 10px;">Option 1 &mdash; Direct Update over Wi-Fi (v6 and newer)</strong>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">Once your A-OBD is on v6, you can update straight from your phone &mdash; no cable or PC needed.</p>
+        <p style="margin: 0 0 6px; color: var(--muted); font-size: 15px;">1. Power the A-OBD and connect your phone to its Wi-Fi network <strong style="color: var(--text);">Ather-OBD</strong> (password <strong style="color: var(--text);">12345678</strong>).</p>
+        <p style="margin: 0 0 6px; color: var(--muted); font-size: 15px;">2. Open <strong style="color: var(--text);">http://192.168.4.1</strong> in your browser and tap the <strong style="color: var(--text);">Update</strong> tab.</p>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">3. Download the small <strong style="color: var(--text);">app-only OTA file</strong> for your board (about 1 MB) and select it in the Update tab:</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/c3-v6-ota.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">C3 OTA file</a>
+          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/wroom-v6-ota.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">WROOM OTA file</a>
+        </div>
+        <p style="margin: 0 0 6px; color: var(--muted); font-size: 15px;">4. Tap <strong style="color: var(--text);">Upload &amp; Flash</strong> and keep the device powered until the progress bar reaches 100%.</p>
+        <p style="margin: 0 0 10px; color: var(--muted); font-size: 15px;">5. The A-OBD reboots automatically. Reconnect to its Wi-Fi and reload the page.</p>
+        <p style="margin: 0 0 25px; color: #e8a040; font-size: 13px; font-weight: 600;">&#9888;&#65039; Wi-Fi update only works on v6 or newer. If your device is on v5 or older, do the one-time USB update below first. Upload the small app-only file &mdash; the 4 MB full-flash image will be rejected.</p>
+
+        <strong style="display: block; font-size: 18px; color: var(--text); margin-bottom: 10px;">Option 2 &mdash; Update over USB (first install or recovery)</strong>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">1. Download the ESP Flasher Tool:</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
           <a href="https://github.com/Jason2866/ESP_Flasher/releases/download/v4.5.1/ESP-Flasher-Windows.zip" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">Windows (.zip)</a>
           <a href="https://github.com/Jason2866/ESP_Flasher/releases" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">macOS / Linux</a>
         </div>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">2. The .bin firmware file for your version:</p>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">2. Download the full-flash .bin for your board:</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
           <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/c3-v6.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">C3 V6</a>
           <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/wroom-v6.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">WROOM/S1 V6</a>
-          <a href="https://github.com/SAM0-0/ATHER-OBD-READER/raw/refs/heads/main/v6/s3-v6.bin" target="_blank" class="btn" style="font-size: 14px; padding: 10px 18px;">S3 V6</a>
         </div>
-        <p style="margin: 0 0 25px; color: var(--muted); font-size: 13px;">Already on v6? You can also update wirelessly from the <strong style="color: var(--text);">Update</strong> tab in the dashboard over Wi-Fi — no cable needed.</p>
-
-        <strong style="display: block; font-size: 18px; color: var(--text); margin-bottom: 10px;">Update Steps</strong>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">1. Download the ESP Flasher Tool and the correct .bin file for your version (C3, WROOM or S3).</p>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">2. Connect your A-OBD to the PC/laptop with a USB data cable.</p>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">3. Open ESP Flasher and select the COM port your A-OBD is connected to.</p>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">4. Select the downloaded .bin file and start flashing. Wait for it to complete.</p>
-        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">5. Unplug and reconnect the device. Connect to the A-OBD WiFi and open 192.168.4.1.</p>
-        <p style="margin: 8px 0 20px; color: #e8a040; font-size: 13px; font-weight: 600;">&#9888;&#65039; Flash the wrong version's file and the device won't work &mdash; double-check your board (C3 / WROOM / S3).</p>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">3. Connect your A-OBD to the PC/laptop with a USB data cable.</p>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">4. Open ESP Flasher and select the COM port your A-OBD is connected to.</p>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">5. Select the downloaded .bin file and start flashing. Wait for it to complete.</p>
+        <p style="margin: 0 0 8px; color: var(--muted); font-size: 15px;">6. Unplug and reconnect the device. Connect to the A-OBD WiFi and open 192.168.4.1.</p>
+        <p style="margin: 8px 0 20px; color: #e8a040; font-size: 13px; font-weight: 600;">&#9888;&#65039; Flash the wrong version's file and the device won't work &mdash; double-check your board (C3 vs WROOM).</p>
 
         <strong style="display: block; font-size: 18px; color: var(--text); margin-bottom: 10px;">Watch: Flashing Walkthrough</strong>
         <video controls preload="none" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 25px;" src="images/flashing-setup.mp4"><track kind="captions" src="images/flashing-captions.vtt" srclang="en" label="English" default></video>
