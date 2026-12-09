@@ -306,6 +306,8 @@
     .step p { color: var(--muted); font-size: 14.5px; }
 
     /* ---------- Video guides ---------- */
+    .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 820px) { .guide-grid { grid-template-columns: 1fr; } }
     .guide-card { display: flex; flex-direction: column; gap: 12px; }
     .guide-thumb {
       aspect-ratio: 16 / 9;
@@ -811,14 +813,20 @@
         <div class="section-head reveal">
           <span class="eyebrow">Video guides</span>
           <h2>Watch it, then do it</h2>
-          <p>Short, step-by-step Pro walkthroughs are being recorded. They will be added here and on the A-OBD YouTube channel.</p>
+          <p>Short, step-by-step Pro walkthroughs &mdash; including activation &mdash; are being recorded. They will be added here and on the A-OBD YouTube channel.</p>
         </div>
-        <div class="steps">
+        <div class="guide-grid">
           <div class="step guide-card reveal">
             <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
             <span class="soon">Coming soon</span>
             <h3>Install &amp; connect</h3>
             <p>Plug into the boot port, join the Pro Wi-Fi network and open the app.</p>
+          </div>
+          <div class="step guide-card reveal">
+            <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
+            <span class="soon">Coming soon</span>
+            <h3>Activate your app</h3>
+            <p>Activate the included 12-month subscription and get the scanner ready.</p>
           </div>
           <div class="step guide-card reveal">
             <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
@@ -830,7 +838,7 @@
             <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
             <span class="soon">Coming soon</span>
             <h3>Renewal &amp; updates</h3>
-            <p>Renew the subscription in-app and keep the app updated over the air.</p>
+            <p>Renew the subscription manually in-app and keep the app updated over the air.</p>
           </div>
         </div>
         <p style="text-align:center; margin-top:26px;">
@@ -874,7 +882,7 @@
           </details>
           <details>
             <summary>What warranty do I get?</summary>
-            <p>A-OBD Pro hardware carries a 6-month warranty from delivery against manufacturing defects. Water damage, reversed wiring, physical damage, unauthorised modification and misuse of active commands are not covered.</p>
+            <p>A-OBD Pro hardware carries a 6-month warranty from delivery against manufacturing defects. To claim, email <a href="mailto:hello@a-obd.in?subject=Warranty%20claim">hello@a-obd.in</a> with your order number and a description of the problem. Water damage, reversed wiring, physical damage, unauthorised modification and misuse of active commands are not covered. If the unit is replaced, the subscription transfers to the replacement.</p>
           </details>
           <details>
             <summary>Does it work offline?</summary>
@@ -906,7 +914,7 @@
           </details>
           <details>
             <summary>What about returns?</summary>
-            <p>See the <a href="shipping.html">shipping</a> and <a href="refunds.html">refunds</a> pages, or email <a href="mailto:hello@a-obd.in">hello@a-obd.in</a> with your order details.</p>
+            <p>Email <a href="mailto:hello@a-obd.in?subject=Return%20request">hello@a-obd.in</a> with your order number and reason. We will share the return address and instructions &mdash; please do not ship anything back before contacting us. Full details are on the <a href="shipping.html">shipping</a> and <a href="refunds.html">refunds</a> pages.</p>
           </details>
         </div>
       </div>
@@ -1012,7 +1020,7 @@
       { "@type": "Question", "name": "What does the subscription include?", "acceptedAnswer": { "@type": "Answer", "text": "The first 12 months are included with the Pro kit. From year 2, the subscription is 499 rupees per year, renewed manually inside the app. There is no auto-renewal." } },
       { "@type": "Question", "name": "What happens if I don't renew?", "acceptedAnswer": { "@type": "Answer", "text": "The app is hard locked. Diagnostics will not work until the subscription is renewed inside the app. Nothing is charged automatically." } },
       { "@type": "Question", "name": "How long does shipping take?", "acceptedAnswer": { "@type": "Answer", "text": "Allow 3 to 4 days for the Pro kit to be manufactured and set up, then 4 to 6 days for delivery." } },
-      { "@type": "Question", "name": "What warranty do I get?", "acceptedAnswer": { "@type": "Answer", "text": "A-OBD Pro hardware carries a 6-month warranty from delivery against manufacturing defects." } },
+      { "@type": "Question", "name": "What warranty do I get?", "acceptedAnswer": { "@type": "Answer", "text": "A-OBD Pro hardware carries a 6-month warranty from delivery against manufacturing defects. To claim, email hello@a-obd.in with your order number and a description of the problem. If the unit is replaced, the subscription transfers to the replacement." } },
       { "@type": "Question", "name": "Does it work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Diagnostics work without an internet connection. The app needs a quick internet sync once every 30 days." } },
       { "@type": "Question", "name": "Is A-OBD Pro open source?", "acceptedAnswer": { "@type": "Answer", "text": "No. A-OBD Pro is a commercial, closed-source product. Its firmware and Android app are not distributed as source code. The standard A-OBD reader is a separate open-source product." } },
       { "@type": "Question", "name": "How much is shipping?", "acceptedAnswer": { "@type": "Answer", "text": "161 rupees flat shipping. The kit is 3999 rupees, so the delivered total is 4160 rupees." } }
