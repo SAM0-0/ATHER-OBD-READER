@@ -350,15 +350,27 @@
     .guide-card h3 { font-size: 18px; }
     .guide-card p { color: var(--muted); font-size: 14px; }
     .guide-card .soon { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pro); }
-    .guide-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
+    .guide-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .guide-thumb .play { z-index: 2; }
     .guide-thumb.has-poster::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(11, 13, 16, .05), rgba(11, 13, 16, .55));
+      background: linear-gradient(180deg, rgba(11, 13, 16, .05), rgba(11, 13, 16, .4));
       z-index: 1;
     }
+    .guide-thumb.has-poster .play {
+      width: 62px;
+      height: 62px;
+      font-size: 20px;
+      color: #ffe0a8;
+      background: rgba(8, 10, 14, .72);
+      border-color: rgba(232, 180, 90, .75);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .guide-card.playable:hover .play { transform: scale(1.06); background: rgba(8, 10, 14, .85); }
     .guide-card.playable { cursor: pointer; text-align: left; width: 100%; font: inherit; color: var(--text); appearance: none; }
     .guide-card.playable:hover { border-color: var(--pro-border); }
 
@@ -853,7 +865,7 @@
           </div>
           <button type="button" class="step guide-card playable reveal" data-video="images/pro/activation.mp4" aria-label="Play the A-OBD Pro activation video">
             <div class="guide-thumb has-poster">
-              <img src="images/pro/activation-poster.webp" alt="" width="900" height="2100" loading="lazy">
+              <img src="images/pro/activation-thumb.jpg" alt="" width="1600" height="900" loading="lazy">
               <span class="play" aria-hidden="true">&#9654;</span>
             </div>
             <span class="soon">Watch now &middot; 1 min 24 sec</span>
