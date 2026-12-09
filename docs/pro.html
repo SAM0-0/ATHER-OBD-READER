@@ -14,11 +14,14 @@
   <meta property="og:title" content="A-OBD Pro &mdash; Wireless Ather EV Diagnostic Scanner">
   <meta property="og:description" content="Service-centre-grade diagnostics in your pocket. Plug into the boot OBD port, connect over Wi-Fi and scan Ather scooters from an Android phone. Closed-source, all-in-one scanner.">
   <meta property="og:url" content="https://a-obd.in/pro.html">
-  <meta property="og:image" content="https://a-obd.in/images/logo-mark.png">
+  <meta property="og:image" content="https://a-obd.in/images/pro/og-pro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A-OBD Pro wireless Ather diagnostic scanner with the app on screen">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A-OBD Pro &mdash; Wireless Ather EV Diagnostic Scanner">
   <meta name="twitter:description" content="5-ECU scan, 14S/16S cell data, BMS recovery, live CAN charts, UDS tools and offline workshop mode. Closed-source, all-in-one.">
-  <meta name="twitter:image" content="https://a-obd.in/images/logo-mark.png">
+  <meta name="twitter:image" content="https://a-obd.in/images/pro/og-pro.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
@@ -222,6 +225,9 @@
       flex-direction: column;
       gap: 11px;
     }
+    .phone.has-shot::before { display: none; }
+    .phone-screen.has-shot { padding: 0; display: block; }
+    .app-shot { width: 100%; height: 100%; object-fit: contain; object-position: top center; border-radius: 34px; background: #fff; }
     .ui-top { display: flex; align-items: center; justify-content: space-between; font-size: 9px; letter-spacing: .1em; color: #9aa8ba; }
     .ui-live { display: inline-flex; align-items: center; gap: 5px; color: var(--green); font-weight: 700; }
     .ui-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
@@ -344,6 +350,17 @@
     .guide-card h3 { font-size: 18px; }
     .guide-card p { color: var(--muted); font-size: 14px; }
     .guide-card .soon { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pro); }
+    .guide-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
+    .guide-thumb .play { z-index: 2; }
+    .guide-thumb.has-poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 13, 16, .05), rgba(11, 13, 16, .55));
+      z-index: 1;
+    }
+    .guide-card.playable { cursor: pointer; text-align: left; width: 100%; font: inherit; color: var(--text); appearance: none; }
+    .guide-card.playable:hover { border-color: var(--pro-border); }
 
     /* ---------- Feature grid ---------- */
     .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -474,6 +491,46 @@
     .consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .consent-actions .btn { flex: 1; justify-content: center; }
     .consent-actions .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+
+    /* ---------- Video modal ---------- */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 6, 9, .82);
+      backdrop-filter: blur(6px);
+    }
+    .video-overlay.open { display: flex; }
+    .video-box {
+      position: relative;
+      width: min(380px, 100%);
+      background: #05070a;
+      border: 1px solid var(--pro-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .65);
+    }
+    .video-box video { display: block; width: 100%; max-height: 78vh; background: #000; }
+    .video-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(0, 0, 0, .55);
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    @media (max-width: 420px) { .video-box { width: 100%; } }
   </style>
 </head>
 <body>
@@ -512,7 +569,7 @@
           </div>
           <p class="hero-note">Android only &middot; 6-month hardware warranty &middot; first year subscription included</p>
           <p class="hero-note">Ships in 3&ndash;4 days after order &middot; delivery in 4&ndash;6 days &middot; &#8377;161 flat shipping</p>
-          <p class="hero-note" style="opacity:.75;">App screen shown is illustrative &mdash; live values come from your scooter.</p>
+          <p class="hero-note" style="opacity:.75;">Screenshot from the real A-OBD Pro app.</p>
           <div class="hero-trust" aria-label="Highlights">
             <span class="trust-chip">5-ECU auto scan</span>
             <span class="trust-chip">14S / 16S cell data</span>
@@ -524,37 +581,9 @@
 
         <div class="hero-visual" aria-hidden="true">
           <div class="dongle"><span class="pro">PRO</span></div>
-          <div class="phone">
-            <div class="phone-screen">
-              <div class="ui-top">
-                <span class="ui-name">A-OBD PRO</span>
-                <span class="ui-live">LIVE</span>
-              </div>
-              <div class="ui-sub">Battery &amp; Vehicle Diagnostics</div>
-              <div class="ui-grid">
-                <div class="ui-stat"><i>State of Health</i><b>92.4<span>%</span></b></div>
-                <div class="ui-stat"><i>Cell imbalance</i><b class="warn">3.2<span>mV</span></b></div>
-                <div class="ui-stat"><i>Pack voltage</i><b>56.2<span>V</span></b></div>
-                <div class="ui-stat"><i>Cells</i><b>14<span>S</span></b></div>
-              </div>
-              <div class="ui-chart">
-                <div class="top"><span>14S CELL VOLTAGE</span><span>LIVE</span></div>
-                <div class="bars">
-                  <span style="height:62%"></span><span style="height:66%"></span><span style="height:64%"></span><span style="height:70%"></span>
-                  <span style="height:68%"></span><span class="hot" style="height:46%"></span><span style="height:65%"></span><span style="height:72%"></span>
-                  <span style="height:69%"></span><span style="height:71%"></span><span class="hot" style="height:52%"></span><span style="height:67%"></span>
-                  <span style="height:70%"></span><span style="height:66%"></span>
-                </div>
-                <div class="cap"><span>Cell 1</span><span>Cell 14</span></div>
-              </div>
-              <div class="ui-scan">
-                <div class="row"><span>BMS</span><span class="ok">OK</span></div>
-                <div class="row"><span>BCM</span><span class="ok">OK</span></div>
-                <div class="row"><span>Dashboard</span><span class="ok">OK</span></div>
-                <div class="row"><span>Gateway</span><span class="ok">OK</span></div>
-                <div class="row"><span>ADC <span class="tag">&middot; 5/5 ECUs</span></span><span class="ok">OK</span></div>
-              </div>
-              <div class="ui-foot"><span>Scan complete</span><span class="pill">0 ACTIVE FAULTS</span></div>
+          <div class="phone has-shot">
+            <div class="phone-screen has-shot">
+              <img class="app-shot" src="images/pro/app-screen.webp" width="432" height="844" alt="A-OBD Pro app showing a 5-ECU fault scan" loading="eager" fetchpriority="high">
             </div>
           </div>
           <div class="float-chip one">5-ECU scan</div>
@@ -813,7 +842,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Video guides</span>
           <h2>Watch it, then do it</h2>
-          <p>Short, step-by-step Pro walkthroughs &mdash; including activation &mdash; are being recorded. They will be added here and on the A-OBD YouTube channel.</p>
+          <p>Watch the activation walkthrough now. More short Pro guides are being recorded and will be added here and on the A-OBD YouTube channel.</p>
         </div>
         <div class="guide-grid">
           <div class="step guide-card reveal">
@@ -822,12 +851,15 @@
             <h3>Install &amp; connect</h3>
             <p>Plug into the boot port, join the Pro Wi-Fi network and open the app.</p>
           </div>
-          <div class="step guide-card reveal">
-            <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
-            <span class="soon">Coming soon</span>
+          <button type="button" class="step guide-card playable reveal" data-video="images/pro/activation.mp4" aria-label="Play the A-OBD Pro activation video">
+            <div class="guide-thumb has-poster">
+              <img src="images/pro/activation-poster.webp" alt="" width="900" height="2100" loading="lazy">
+              <span class="play" aria-hidden="true">&#9654;</span>
+            </div>
+            <span class="soon">Watch now &middot; 1 min 24 sec</span>
             <h3>Activate your app</h3>
             <p>Activate the included 12-month subscription and get the scanner ready.</p>
-          </div>
+          </button>
           <div class="step guide-card reveal">
             <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
             <span class="soon">Coming soon</span>
@@ -988,6 +1020,17 @@
     </div>
   </div>
 
+  <!-- Activation video modal -->
+  <div class="video-overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="A-OBD Pro activation video">
+    <div class="video-box">
+      <button type="button" class="video-close" id="videoClose" aria-label="Close video">&times;</button>
+      <video id="proVideo" controls playsinline preload="none" poster="images/pro/activation-poster.webp">
+        <source src="images/pro/activation.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -997,7 +1040,7 @@
     "description": "A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. 5-ECU scan, 14S/16S cell data, BMS recovery, live CAN charts, guided switch tests, UDS tools and offline workshop mode.",
     "category": "Automotive diagnostic scanner",
     "url": "https://a-obd.in/pro.html",
-    "image": "https://a-obd.in/images/logo-mark.png",
+    "image": "https://a-obd.in/images/pro/og-pro.jpg",
     "offers": {
       "@type": "Offer",
       "url": "https://a-obd.in/pro.html",
@@ -1093,6 +1136,32 @@
         window.open(target, '_blank', 'noopener');
         close();
       });
+    })();
+
+    // Activation video modal
+    (function () {
+      var modal = document.getElementById('videoModal');
+      var video = document.getElementById('proVideo');
+      var closeBtn = document.getElementById('videoClose');
+
+      function close() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        video.pause();
+      }
+
+      document.querySelectorAll('.playable[data-video]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          video.play().catch(function () {});
+          closeBtn.focus();
+        });
+      });
+
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
     })();
   </script>
 </body>
