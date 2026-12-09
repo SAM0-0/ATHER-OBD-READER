@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A-OBD Pro &mdash; Wireless Ather EV Diagnostic Scanner</title>
+  <link rel="canonical" href="https://a-obd.in/pro.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. 5-ECU scan, 14S/16S cell data, BMS recovery, live CAN charts, UDS tools and offline workshop mode. &#8377;3,999 + &#8377;161 shipping.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A-OBD Pro &mdash; Wireless Ather EV Diagnostic Scanner">
+  <meta property="og:description" content="Service-centre-grade diagnostics in your pocket. Plug into the boot OBD port, connect over Wi-Fi and scan Ather scooters from an Android phone. Closed-source, all-in-one scanner.">
+  <meta property="og:url" content="https://a-obd.in/pro.html">
+  <meta property="og:image" content="https://a-obd.in/images/logo-mark.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A-OBD Pro &mdash; Wireless Ather EV Diagnostic Scanner">
+  <meta name="twitter:description" content="5-ECU scan, 14S/16S cell data, BMS recovery, live CAN charts, UDS tools and offline workshop mode. Closed-source, all-in-one.">
+  <meta name="twitter:image" content="https://a-obd.in/images/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-2: #0f1115;
+      --card: #16181d;
+      --card-2: #1b1e25;
+      --border: #292d36;
+      --text: #f1f5f9;
+      --muted: #9aa8ba;
+      --pro: #e8b45a;
+      --pro-2: #c98a2e;
+      --pro-soft: rgba(232, 180, 90, 0.12);
+      --pro-border: rgba(232, 180, 90, 0.38);
+      --green: #4ade80;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; margin: 0; line-height: 1.1; }
+    p { margin: 0; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: rgba(232, 180, 90, 0.3); }
+
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--pro);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .section { padding: 82px 0; }
+    .section-head { max-width: 780px; margin: 0 auto 42px; text-align: center; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.025em; margin: 10px 0 14px; }
+    .section-head p { color: var(--muted); font-size: 16px; }
+    .muted { color: var(--muted); }
+
+    /* Reveal on scroll, only when JS is available */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---------- Nav ---------- */
+    .pro-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(11, 13, 16, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .pro-nav .container { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(255,255,255,.09); }
+    .brand .pro-pill {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: #1a1205;
+      background: linear-gradient(135deg, #f3c977, #d99a3a);
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-buy {
+      padding: 9px 17px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3c977, #d99a3a);
+      color: #1a1205 !important;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(232, 180, 90, .22);
+    }
+    @media (max-width: 820px) {
+      .nav-links a:not(.nav-buy) { display: none; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      padding: 78px 0 68px;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 520px at 78% 6%, rgba(232, 180, 90, .16), transparent 62%),
+        radial-gradient(700px 420px at 8% 14%, rgba(72, 110, 190, .12), transparent 60%);
+    }
+    .hero .container { display: grid; grid-template-columns: 1.03fr .97fr; gap: 48px; align-items: center; }
+    @media (max-width: 960px) { .hero .container { grid-template-columns: 1fr; gap: 34px; } .hero-copy { text-align: center; } .hero-actions, .hero-trust { justify-content: center; } .hero-lede { margin-left: auto; margin-right: auto; } }
+    .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--pro-soft);
+      border: 1px solid var(--pro-border);
+      color: var(--pro);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .pro-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pro); box-shadow: 0 0 10px var(--pro); }
+    .hero h1 { font-size: clamp(52px, 8vw, 92px); letter-spacing: -0.04em; margin: 22px 0 0; }
+    .hero h1 span { color: var(--pro); }
+    .hero-kicker { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: .01em; margin-top: 8px; }
+    .hero-lede { color: var(--muted); font-size: clamp(16px, 1.8vw, 18.5px); max-width: 560px; margin: 20px 0 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.24); }
+    .btn-pro {
+      background: linear-gradient(135deg, #f3c977, #d99a3a);
+      color: #1a1205;
+      border-color: transparent;
+      box-shadow: 0 10px 28px rgba(232, 180, 90, .26);
+    }
+    .btn-pro:hover { box-shadow: 0 14px 34px rgba(232, 180, 90, .34); }
+    .hero-note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 24px; }
+    .trust-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: rgba(22,24,29,.7); color: #c7d0dc; font-size: 12px; }
+    .trust-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pro); }
+
+    /* Hero visual */
+    .hero-visual { position: relative; min-height: 560px; display: flex; align-items: center; justify-content: center; }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 6% -4%;
+      background-image: radial-gradient(rgba(232, 180, 90, .22) 1px, transparent 1px);
+      background-size: 20px 20px;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 68%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 68%);
+      opacity: .7;
+    }
+    .phone {
+      position: relative;
+      width: 300px;
+      height: 600px;
+      border-radius: 46px;
+      background: linear-gradient(180deg, #1a1d23, #0a0c0f);
+      border: 1px solid #343a45;
+      box-shadow: 0 34px 90px rgba(0,0,0,.62), inset 0 0 0 6px #0a0b0e;
+      padding: 16px;
+      transform: rotate(-2.5deg);
+      z-index: 2;
+    }
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 18px;
+      border-radius: 0 0 14px 14px;
+      background: #050607;
+      z-index: 3;
+    }
+    .phone-screen {
+      height: 100%;
+      border-radius: 34px;
+      background: linear-gradient(180deg, #10131a, #0b0e13);
+      border: 1px solid #1d222b;
+      overflow: hidden;
+      padding: 28px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ui-top { display: flex; align-items: center; justify-content: space-between; font-size: 9px; letter-spacing: .1em; color: #9aa8ba; }
+    .ui-live { display: inline-flex; align-items: center; gap: 5px; color: var(--green); font-weight: 700; }
+    .ui-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .ui-name { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; color: #f1f5f9; }
+    .ui-sub { font-size: 8px; color: #6b7789; margin-top: -8px; }
+    .ui-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ui-stat { background: #151920; border: 1px solid #232a34; border-radius: 11px; padding: 9px 10px; }
+    .ui-stat i { display: block; font-style: normal; font-size: 7.5px; letter-spacing: .13em; color: #6b7789; text-transform: uppercase; margin-bottom: 3px; }
+    .ui-stat b { display: block; font-family: 'Outfit', sans-serif; font-size: 19px; line-height: 1.05; color: #f1f5f9; }
+    .ui-stat b span { font-size: 10px; font-weight: 500; color: #9aa8ba; }
+    .ui-stat b.warn { color: #f3c977; }
+    .ui-chart { background: #151920; border: 1px solid #232a34; border-radius: 11px; padding: 10px; }
+    .ui-chart .top { display: flex; justify-content: space-between; font-size: 8px; color: #6b7789; margin-bottom: 7px; }
+    .ui-chart .bars { display: flex; align-items: flex-end; gap: 3px; height: 54px; }
+    .ui-chart .bars span { flex: 1; border-radius: 2px 2px 0 0; background: #3f8f6b; opacity: .9; }
+    .ui-chart .bars span.hot { background: #d9614f; }
+    .ui-chart .cap { display: flex; justify-content: space-between; font-size: 7.5px; color: #6b7789; margin-top: 6px; }
+    .ui-scan { background: #151920; border: 1px solid #232a34; border-radius: 11px; padding: 9px 10px; display: grid; gap: 5px; }
+    .ui-scan .row { display: flex; align-items: center; justify-content: space-between; font-size: 8.5px; color: #c7d0dc; }
+    .ui-scan .ok { color: var(--green); font-weight: 700; }
+    .ui-scan .tag { font-size: 7.5px; color: #6b7789; }
+    .ui-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 8px; color: #6b7789; }
+    .ui-foot .pill { padding: 3px 7px; border-radius: 999px; background: rgba(74, 222, 128, .1); border: 1px solid rgba(74, 222, 128, .28); color: var(--green); font-weight: 700; }
+    .float-chip {
+      position: absolute;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #12151b;
+      border: 1px solid var(--pro-border);
+      color: #f3c977;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 12px 34px rgba(0,0,0,.5);
+      white-space: nowrap;
+    }
+    .float-chip.one { top: 42px; left: -14px; }
+    .float-chip.two { bottom: 58px; right: -18px; }
+    .dongle {
+      position: absolute;
+      z-index: 1;
+      right: 4%;
+      bottom: 8%;
+      width: 138px;
+      height: 96px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #20252d, #0e1116);
+      border: 1px solid #353b46;
+      box-shadow: 0 24px 56px rgba(0,0,0,.55);
+      transform: rotate(9deg);
+      display: grid;
+      place-items: center;
+    }
+    .dongle .pro { font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: .18em; color: #f3c977; font-size: 13px; border: 1px solid rgba(232,180,90,.5); padding: 4px 8px; border-radius: 6px; }
+    .dongle::after { content: ""; position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); width: 48px; height: 22px; border-radius: 0 0 7px 7px; background: #2a303a; border: 1px solid #3a414d; }
+    @media (max-width: 960px) { .hero-visual { min-height: 520px; margin-top: 10px; } .float-chip.one { left: 2%; } .float-chip.two { right: 2%; } }
+    @media (max-width: 420px) { .phone { width: 270px; height: 540px; } .float-chip { font-size: 10px; } .dongle { width: 112px; height: 80px; } }
+
+    /* ---------- Models strip ---------- */
+    .models { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-2); padding: 24px 0; }
+    .models .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
+    .models .label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-right: 6px; }
+    .model-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 13.5px; color: #d6dee8; }
+
+    /* ---------- Stats band ---------- */
+    .stat-band { padding: 28px 0; background: linear-gradient(180deg, rgba(232,180,90,.05), transparent); }
+    .stat-band .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 760px) { .stat-band .container { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { text-align: center; padding: 18px 12px; border: 1px solid var(--border); border-radius: 16px; background: rgba(22,24,29,.65); }
+    .stat-box b { display: block; font-family: 'Outfit', sans-serif; font-size: 28px; color: var(--pro); }
+    .stat-box span { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+
+    /* ---------- How it works ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+    .step { position: relative; padding: 26px; border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(180deg, var(--card), #121419); }
+    .step .num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--pro-soft); border: 1px solid var(--pro-border); color: var(--pro); font-family: 'Outfit', sans-serif; font-weight: 800; margin-bottom: 14px; }
+    .step h3 { font-size: 19px; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 14.5px; }
+
+    /* ---------- Feature grid ---------- */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 1040px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .feature-grid { grid-template-columns: 1fr; } }
+    .feature {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--card), #121419);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: var(--pro-border); box-shadow: 0 18px 44px rgba(0,0,0,.3); }
+    .feature-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--pro-soft); border: 1px solid var(--pro-border); color: var(--pro); margin-bottom: 16px; }
+    .feature-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .feature h3 { font-size: 19px; margin-bottom: 11px; letter-spacing: -0.01em; }
+    .feature ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .feature li { color: var(--muted); font-size: 14px; padding-left: 18px; position: relative; }
+    .feature li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--pro); opacity: .85; }
+
+    /* ---------- Pricing ---------- */
+    .pricing-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    @media (max-width: 900px) { .pricing-wrap { grid-template-columns: 1fr; } }
+    .price-card {
+      padding: 34px;
+      border: 1px solid var(--pro-border);
+      border-radius: 26px;
+      background: linear-gradient(180deg, #1d1b15, #12100c);
+      box-shadow: 0 26px 70px rgba(0,0,0,.45);
+    }
+    .price-label { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #1a1205; background: linear-gradient(135deg, #f3c977, #d99a3a); padding: 5px 10px; border-radius: 999px; margin-bottom: 16px; }
+    .price { font-family: 'Outfit', sans-serif; font-size: clamp(44px, 6vw, 62px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+    .price small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .price-total { color: var(--pro); font-weight: 700; margin: 8px 0 20px; }
+    .price-card ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+    .price-card li { color: #c7d0dc; font-size: 14.5px; padding-left: 24px; position: relative; }
+    .price-card li::before { content: "\2713"; position: absolute; left: 0; top: -1px; color: var(--green); font-weight: 800; }
+    .btn-buy { width: 100%; padding: 16px; font-size: 17px; }
+    .secure { text-align: center; color: var(--muted); font-size: 12px; margin-top: 12px; }
+    .pricing-copy h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 10px 0 16px; }
+    .pricing-copy p { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
+    .pricing-copy .mini-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+    .pricing-copy .mini-list li { color: #c7d0dc; font-size: 14.5px; padding-left: 22px; position: relative; }
+    .pricing-copy .mini-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--pro); }
+
+    /* ---------- Compare ---------- */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-card { padding: 28px; border: 1px solid var(--border); border-radius: 22px; background: var(--card); }
+    .compare-card.pro { border-color: var(--pro-border); background: linear-gradient(180deg, #1b1a16, #12100c); }
+    .compare-card .tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); margin-bottom: 14px; }
+    .compare-card.pro .tag { color: var(--pro); border-color: var(--pro-border); background: var(--pro-soft); }
+    .compare-card h3 { font-size: 24px; margin-bottom: 8px; }
+    .compare-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .compare-card ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 9px; }
+    .compare-card li { color: #c7d0dc; font-size: 14px; padding-left: 20px; position: relative; }
+    .compare-card li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+    .compare-card.pro li::before { background: var(--pro); }
+    .compare-card .price-line { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+    .compare-card .price-line small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .compare-card .btn { width: 100%; }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 880px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq details { border: 1px solid var(--border); border-radius: 14px; background: var(--card); padding: 0 18px; }
+    .faq summary { cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 15.5px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--pro); font-size: 21px; line-height: 1; flex: none; }
+    .faq details[open] summary::after { content: "\2013"; }
+    .faq details p { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+    .faq details a { color: var(--pro); }
+
+    /* ---------- Final CTA ---------- */
+    .final-cta { padding: 74px 0 92px; text-align: center; border-top: 1px solid var(--border); background: radial-gradient(700px 300px at 50% 0%, rgba(232,180,90,.14), transparent 70%); }
+    .final-cta h2 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; margin-bottom: 14px; }
+    .final-cta p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; }
+    .final-cta .hero-actions { justify-content: center; }
+
+    /* ---------- Footer ---------- */
+    .pro-footer { border-top: 1px solid var(--border); background: #080a0d; padding: 48px 0 26px; }
+    .pro-footer .container { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; }
+    @media (max-width: 860px) { .pro-footer .container { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .pro-footer .container { grid-template-columns: 1fr; } }
+    .pro-footer .brand { margin-bottom: 12px; }
+    .pro-footer p { color: var(--muted); font-size: 13.5px; max-width: 320px; }
+    .pro-footer h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #c7d0dc; margin-bottom: 12px; }
+    .pro-footer nav { display: grid; gap: 8px; align-content: start; }
+    .pro-footer nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; }
+    .pro-footer nav a:hover { color: var(--text); }
+    .pro-footer .bottom { grid-column: 1 / -1; border-top: 1px solid var(--border); margin-top: 14px; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="pro-nav">
+    <div class="container">
+      <a class="brand" href="./" aria-label="A-OBD home">
+        <img src="images/logo-mark.webp" alt="" width="34" height="34" aria-hidden="true">
+        <span>A-OBD</span>
+        <span class="pro-pill">PRO</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#models">Models</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-buy" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy Pro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="pro-badge"><span class="dot" aria-hidden="true"></span> Closed-source &middot; All-in-one scanner</div>
+          <h1>A-OBD <span>Pro</span></h1>
+          <p class="hero-kicker">Wireless Ather EV diagnostic tool</p>
+          <p class="hero-lede">Plug the A-OBD Pro unit into the boot OBD port, connect over Wi-Fi, and turn any Android phone into a service-centre-grade scanner. No laptop. No messy cables.</p>
+          <div class="hero-actions">
+            <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro &mdash; &#8377;3,999</a>
+            <a class="btn" href="#features">Explore features</a>
+          </div>
+          <p class="hero-note">First year subscription included &middot; &#8377;499/year from year 2 &middot; &#8377;161 flat shipping</p>
+          <p class="hero-note" style="opacity:.75;">App screen shown is illustrative &mdash; live values come from your scooter.</p>
+          <div class="hero-trust" aria-label="Highlights">
+            <span class="trust-chip">5-ECU auto scan</span>
+            <span class="trust-chip">14S / 16S cell data</span>
+            <span class="trust-chip">BMS recovery</span>
+            <span class="trust-chip">Offline workshop mode</span>
+            <span class="trust-chip">Android OTA</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="dongle"><span class="pro">PRO</span></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="ui-top">
+                <span class="ui-name">A-OBD PRO</span>
+                <span class="ui-live">LIVE</span>
+              </div>
+              <div class="ui-sub">Battery &amp; Vehicle Diagnostics</div>
+              <div class="ui-grid">
+                <div class="ui-stat"><i>State of Health</i><b>92.4<span>%</span></b></div>
+                <div class="ui-stat"><i>Cell imbalance</i><b class="warn">3.2<span>mV</span></b></div>
+                <div class="ui-stat"><i>Pack voltage</i><b>56.2<span>V</span></b></div>
+                <div class="ui-stat"><i>Cells</i><b>14<span>S</span></b></div>
+              </div>
+              <div class="ui-chart">
+                <div class="top"><span>14S CELL VOLTAGE</span><span>LIVE</span></div>
+                <div class="bars">
+                  <span style="height:62%"></span><span style="height:66%"></span><span style="height:64%"></span><span style="height:70%"></span>
+                  <span style="height:68%"></span><span class="hot" style="height:46%"></span><span style="height:65%"></span><span style="height:72%"></span>
+                  <span style="height:69%"></span><span style="height:71%"></span><span class="hot" style="height:52%"></span><span style="height:67%"></span>
+                  <span style="height:70%"></span><span style="height:66%"></span>
+                </div>
+                <div class="cap"><span>Cell 1</span><span>Cell 14</span></div>
+              </div>
+              <div class="ui-scan">
+                <div class="row"><span>BMS</span><span class="ok">OK</span></div>
+                <div class="row"><span>BCM</span><span class="ok">OK</span></div>
+                <div class="row"><span>Dashboard</span><span class="ok">OK</span></div>
+                <div class="row"><span>Gateway</span><span class="ok">OK</span></div>
+                <div class="row"><span>ADC <span class="tag">&middot; 5/5 ECUs</span></span><span class="ok">OK</span></div>
+              </div>
+              <div class="ui-foot"><span>Scan complete</span><span class="pill">0 ACTIVE FAULTS</span></div>
+            </div>
+          </div>
+          <div class="float-chip one">5-ECU scan</div>
+          <div class="float-chip two">Cell-level data</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported models -->
+    <section class="models" id="models">
+      <div class="container">
+        <span class="label">Works with</span>
+        <span class="model-chip">Ather 450 Gen 1 &amp; Gen 2</span>
+        <span class="model-chip">450X / 450S / Apex</span>
+        <span class="model-chip">Rizta</span>
+        <span class="model-chip">Konarc / EL</span>
+      </div>
+    </section>
+
+    <section class="stat-band" aria-label="At a glance">
+      <div class="container">
+        <div class="stat-box"><b>5</b><span>ECUs auto-scanned</span></div>
+        <div class="stat-box"><b>14S / 16S</b><span>Cell-level data</span></div>
+        <div class="stat-box"><b>0</b><span>Cables or laptops</span></div>
+        <div class="stat-box"><b>30 days</b><span>Offline sync window</span></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Three steps</span>
+          <h2>From boot port to full scan</h2>
+          <p>No laptop, no proprietary cables, no per-scan setup. The Pro unit broadcasts its own Wi-Fi network and the Android app does the rest.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="num">1</div>
+            <h3>Plug in</h3>
+            <p>Connect the A-OBD Pro unit to the scooter&rsquo;s boot OBD port. It powers up from the port.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">2</div>
+            <h3>Connect</h3>
+            <p>Join the Pro unit&rsquo;s Wi-Fi network from any Android phone. No router or mobile data needed.</p>
+          </div>
+          <div class="step reveal">
+            <div class="num">3</div>
+            <h3>Scan</h3>
+            <p>Open the app, run a 5-ECU auto scan and work through live data, faults and guided tests.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Diagnostics</span>
+          <h2>Everything a workshop needs. In one scanner.</h2>
+          <p>A-OBD Pro is built for deep diagnosis, not just a battery percentage. Every major system on the scooter is reachable from the same app.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M21 10v4"/><path d="M6 10v4"/></svg></div>
+            <h3>14S / 16S cell-by-cell battery health</h3>
+            <ul>
+              <li>All individual cell voltages</li>
+              <li>Cell SoH %, cell SoC % and BIN ID</li>
+              <li>Cell imbalance (V) and &Delta;SoC %</li>
+              <li>Live cell-balancing status</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 2"/></svg></div>
+            <h3>5-ECU full auto scan &amp; fault repair guide</h3>
+            <ul>
+              <li>Scan and clear faults across BMS, BCM, Dash, Gateway &amp; ADC</li>
+              <li>Tap any fault code for severity, meaning and action required</li>
+              <li>Freeze frames for the conditions behind a fault</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>BMS recovery &amp; safety controls</h3>
+            <ul>
+              <li>Clear permanent BMS faults</li>
+              <li>Clear the SCD (short-circuit) latch</li>
+              <li>Read and clear BMS blackbox &amp; lifecycle</li>
+              <li>BMS reset / shutdown and FET contactor ON/OFF</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 3-4 3 2 4-6"/></svg></div>
+            <h3>All live CAN data + real-time charts</h3>
+            <ul>
+              <li>Searchable CAN-bus signal list</li>
+              <li>Live multi-signal graphing</li>
+              <li>Odometer, range and ride mode</li>
+              <li>Stream values instead of one-off snapshots</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+            <h3>Charger, motor &amp; thermal telemetry</h3>
+            <ul>
+              <li>AC/DC voltage and current</li>
+              <li>Live charging watts and PDU voltage</li>
+              <li>Fan 1 and Fan 2 RPM</li>
+              <li>Charger / motor temperatures and throttle %</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+            <h3>Actuators &amp; ECU versions</h3>
+            <ul>
+              <li>Charge-port solenoid lock / unlock</li>
+              <li>Dashboard reboot and gateway reset</li>
+              <li>BMS, BCM, Gateway and Motor versions</li>
+              <li>Hardware and firmware information</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="8" cy="12" r="2.5"/></svg></div>
+            <h3>Live &amp; guided switch tests</h3>
+            <ul>
+              <li>Key, side stand and start switch</li>
+              <li>Front and rear brake cut-offs</li>
+              <li>Seat lock, high beam, horn, kill and storage</li>
+              <li>Indicators and mode switches</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="m4 6 5 6-5 6"/><path d="M12 18h8"/></svg></div>
+            <h3>Advanced UDS / CAN tools</h3>
+            <ul>
+              <li>DID read / write</li>
+              <li>UDS routines</li>
+              <li>EEPROM read</li>
+              <li>Raw CAN send and a live command console</li>
+            </ul>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M12 3v4"/><path d="m10 5 2-2 2 2"/></svg></div>
+            <h3>Offline workshop mode + OTA updates</h3>
+            <ul>
+              <li>Full diagnostics without internet</li>
+              <li>Quick internet sync once every 30 days</li>
+              <li>Automatic in-app Android OTA updates</li>
+              <li>Built for workshop and roadside use</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2>Simple pricing. Serious capability.</h2>
+          <p>One kit, one subscription, every diagnostic. No per-scan fees and no laptop required.</p>
+        </div>
+
+        <div class="pricing-wrap">
+          <div class="price-card reveal">
+            <div class="price-label">A-OBD Pro Kit</div>
+            <div class="price">&#8377;3,999 <small>+ &#8377;161 shipping</small></div>
+            <div class="price-total">&#8377;4,160 delivered</div>
+            <ul>
+              <li>A-OBD Pro hardware unit</li>
+              <li>Android app access</li>
+              <li>1st year subscription <strong>FREE</strong> (12 months included)</li>
+              <li>Yearly renewal from year 2: <strong>&#8377;499/year</strong></li>
+              <li>Instant UPI/card renewal inside the app</li>
+            </ul>
+            <a class="btn btn-pro btn-buy" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro</a>
+            <p class="secure">Secure checkout by Cashfree</p>
+          </div>
+
+          <div class="pricing-copy reveal">
+            <span class="eyebrow">The kit</span>
+            <h2>Hardware + app. Ready to scan.</h2>
+            <p>A-OBD Pro is a closed-source, commercial diagnostic system. The kit includes the Pro hardware unit and access to the Android app, with the first 12 months of subscription included.</p>
+            <p>From the second year, keep the app and its diagnostics current for &#8377;499/year &mdash; renewed instantly by UPI or card inside the app.</p>
+            <ul class="mini-list">
+              <li>No laptop or proprietary cable required</li>
+              <li>Works offline; sync once every 30 days</li>
+              <li>Automatic in-app Android OTA updates</li>
+              <li>Built for owners, workshops and service teams</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The lineup</span>
+          <h2>A-OBD or A-OBD Pro?</h2>
+          <p>Two different products for two different jobs. The standard A-OBD is the open-source reader. A-OBD Pro is the closed-source, all-in-one workshop scanner.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card reveal">
+            <span class="tag">Standard</span>
+            <h3>A-OBD</h3>
+            <p class="sub">The open-source DIY reader for battery health and live data.</p>
+            <ul>
+              <li>Battery SOH, per-cell voltages and imbalance</li>
+              <li>Live CAN data, charts and offline logging</li>
+              <li>Faults, charger and vehicle telemetry</li>
+              <li>ESP32-C3 or ESP32/WROOM versions</li>
+              <li>Open-source firmware and community support</li>
+            </ul>
+            <div class="price-line">From &#8377;949 <small>&middot; C3 / WROOM</small></div>
+            <a class="btn" href="./">View A-OBD</a>
+          </div>
+          <div class="compare-card pro reveal">
+            <span class="tag">Pro series</span>
+            <h3>A-OBD Pro</h3>
+            <p class="sub">The closed-source, all-in-one scanner for deep diagnosis and workshop work.</p>
+            <ul>
+              <li>Everything in the standard reader, plus:</li>
+              <li>5-ECU scan, fault repair guide and freeze frames</li>
+              <li>BMS recovery, SCD latch and safety controls</li>
+              <li>Guided switch tests, UDS and raw CAN tools</li>
+              <li>Offline workshop mode and Android OTA</li>
+            </ul>
+            <div class="price-line">&#8377;3,999 <small>+ &#8377;161 shipping</small></div>
+            <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions, answered</h2>
+          <p>Everything you need to know before ordering the Pro kit.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>What is A-OBD Pro?</summary>
+            <p>A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. It pairs a plug-and-play OBD unit with an Android app for 5-ECU scanning, cell-level battery data, BMS recovery, live CAN charts, guided tests and advanced UDS/CAN tools.</p>
+          </details>
+          <details>
+            <summary>Which Ather models are supported?</summary>
+            <p>Ather 450 Gen 1 &amp; Gen 2, 450X, 450S, Apex, Rizta and Konarc / EL.</p>
+          </details>
+          <details>
+            <summary>Do I need a laptop or cables?</summary>
+            <p>No. Plug the Pro unit into the scooter&rsquo;s boot OBD port, connect to its Wi-Fi network from an Android phone, and open the app. No laptop and no proprietary cable are required.</p>
+          </details>
+          <details>
+            <summary>What does the subscription include?</summary>
+            <p>The first 12 months are included with the Pro kit. From year 2, the subscription is &#8377;499/year, renewed instantly by UPI or card inside the app.</p>
+          </details>
+          <details>
+            <summary>Does it work offline?</summary>
+            <p>Yes. Diagnostics work without an internet connection. The app needs a quick internet sync once every 30 days.</p>
+          </details>
+          <details>
+            <summary>Is A-OBD Pro open source?</summary>
+            <p>No. A-OBD Pro is a commercial, closed-source product. Its firmware and Android app are not distributed as source code. The standard A-OBD reader is a separate open-source product.</p>
+          </details>
+          <details>
+            <summary>How are updates delivered?</summary>
+            <p>Through automatic in-app Android OTA updates.</p>
+          </details>
+          <details>
+            <summary>What is in the kit?</summary>
+            <p>The A-OBD Pro hardware unit and access to the Android app, including the first 12 months of subscription.</p>
+          </details>
+          <details>
+            <summary>How much is shipping?</summary>
+            <p>&#8377;161 flat shipping. The kit is &#8377;3,999, so the delivered total is &#8377;4,160.</p>
+          </details>
+          <details>
+            <summary>Is the app available on iOS?</summary>
+            <p>The A-OBD Pro app is built for Android phones.</p>
+          </details>
+          <details>
+            <summary>What about warranty and returns?</summary>
+            <p>See the <a href="shipping.html">shipping</a> and <a href="refunds.html">refunds</a> pages, or email <a href="mailto:hello@a-obd.in">hello@a-obd.in</a> with your order details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Scan like a service centre.</h2>
+        <p>One wireless unit. One Android app. Every major system on the scooter, from cell-level battery health to BMS recovery and raw CAN tools.</p>
+        <div class="hero-actions">
+          <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro &mdash; &#8377;3,999</a>
+          <a class="btn" href="mailto:hello@a-obd.in?subject=A-OBD%20Pro%20question">Ask a question</a>
+        </div>
+        <p class="hero-note" style="margin-top:16px;">&#8377;161 flat shipping &middot; 1st year subscription included &middot; &#8377;499/year from year 2</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pro-footer">
+    <div class="container">
+      <div>
+        <a class="brand" href="./" aria-label="A-OBD home">
+          <img src="images/logo-mark.webp" alt="" width="34" height="34" aria-hidden="true">
+          <span>A-OBD</span>
+          <span class="pro-pill">PRO</span>
+        </a>
+        <p>A-OBD Pro is a closed-source, commercial diagnostic scanner for Ather electric scooters. Built for owners, workshops and service teams.</p>
+      </div>
+      <nav aria-label="Product">
+        <h4>Product</h4>
+        <a href="./">A-OBD (standard)</a>
+        <a href="pro.html">A-OBD Pro</a>
+        <a href="guide.html">How to use guide</a>
+        <a href="demo.html">Demo video</a>
+        <a href="data.html">Battery data</a>
+      </nav>
+      <nav aria-label="Support">
+        <h4>Support</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="shipping.html">Shipping &amp; delivery</a>
+        <a href="refunds.html">Refunds &amp; returns</a>
+        <a href="mailto:hello@a-obd.in">hello@a-obd.in</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h4>Legal</h4>
+        <a href="terms.html">Terms &amp; conditions</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+      <div class="bottom">
+        <span>&copy; 2026 A-OBD. All rights reserved.</span>
+        <span>Not officially affiliated with Ather Energy.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "A-OBD Pro",
+    "brand": { "@type": "Brand", "name": "A-OBD" },
+    "description": "A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. 5-ECU scan, 14S/16S cell data, BMS recovery, live CAN charts, guided switch tests, UDS tools and offline workshop mode.",
+    "category": "Automotive diagnostic scanner",
+    "url": "https://a-obd.in/pro.html",
+    "image": "https://a-obd.in/images/logo-mark.png",
+    "offers": {
+      "@type": "Offer",
+      "url": "https://a-obd.in/pro.html",
+      "priceCurrency": "INR",
+      "price": "3999",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": { "@type": "Organization", "name": "A-OBD" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is A-OBD Pro?", "acceptedAnswer": { "@type": "Answer", "text": "A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. It pairs a plug-and-play OBD unit with an Android app for 5-ECU scanning, cell-level battery data, BMS recovery, live CAN charts, guided tests and advanced UDS/CAN tools." } },
+      { "@type": "Question", "name": "Which Ather models are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Ather 450 Gen 1 and Gen 2, 450X, 450S, Apex, Rizta and Konarc / EL." } },
+      { "@type": "Question", "name": "Do I need a laptop or cables?", "acceptedAnswer": { "@type": "Answer", "text": "No. Plug the Pro unit into the scooter's boot OBD port, connect to its Wi-Fi network from an Android phone, and open the app." } },
+      { "@type": "Question", "name": "What does the subscription include?", "acceptedAnswer": { "@type": "Answer", "text": "The first 12 months are included with the Pro kit. From year 2, the subscription is 499 rupees per year, renewed inside the app." } },
+      { "@type": "Question", "name": "Does it work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Diagnostics work without an internet connection. The app needs a quick internet sync once every 30 days." } },
+      { "@type": "Question", "name": "Is A-OBD Pro open source?", "acceptedAnswer": { "@type": "Answer", "text": "No. A-OBD Pro is a commercial, closed-source product. Its firmware and Android app are not distributed as source code. The standard A-OBD reader is a separate open-source product." } },
+      { "@type": "Question", "name": "How much is shipping?", "acceptedAnswer": { "@type": "Answer", "text": "161 rupees flat shipping. The kit is 3999 rupees, so the delivered total is 4160 rupees." } }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://a-obd.in/" },
+      { "@type": "ListItem", "position": 2, "name": "A-OBD Pro", "item": "https://a-obd.in/pro.html" }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

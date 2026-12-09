@@ -1051,6 +1051,7 @@
     <h1><span class="h1-lockup"><img class="header-logo" src="images/logo-mark.webp" alt="" aria-hidden="true" width="120" height="120" fetchpriority="high"><span class="sr-only">A</span><span class="h1-word">-OBD</span></span><span class="header-sub">Pre-Assembled Plug &amp; Play OBD Reader for Ather 450X, 450S, 450 Plus, Apex, Rizta &amp; Gen 1&ndash;3 — Check Real Battery Health (SOH) at Home</span></h1>
     <div class="header-btn-wrap">
       <button class="btn btn-primary" onclick="openOrderModal()">Order Now</button>
+      <a href="pro.html" class="btn" style="border-color: rgba(232, 180, 90, 0.5); color: #f3c977;">A-OBD Pro</a>
       <a href="guide.html" class="btn">How to Use</a>
       <button class="btn" onclick="openUpdateModal()">How to Update</button>
       <a href="https://github.com/SAM0-0/ATHER-OBD-READER" target="_blank" class="btn">
@@ -1213,6 +1214,181 @@
           <li>Module Uptimes &amp; Diagnostic Heartbeat Age</li>
           <li>Shows &ldquo;waiting for data&rdquo; until a frame arrives — no fake clear</li>
         </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-teaser animate-on-scroll" id="pro">
+    <style>
+      .pro-teaser {
+        max-width: 1120px;
+        margin: 0 auto 80px;
+        padding: 0 20px;
+      }
+      .pro-teaser-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 32px;
+        align-items: center;
+        padding: 42px 44px;
+        border: 1px solid rgba(232, 180, 90, 0.38);
+        border-radius: 28px;
+        background:
+          radial-gradient(620px 300px at 88% 0%, rgba(232, 180, 90, 0.16), transparent 62%),
+          linear-gradient(180deg, #1a1813, #111014);
+        overflow: hidden;
+        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45);
+      }
+      .pro-teaser-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(232, 180, 90, 0.2) 1px, transparent 1px);
+        background-size: 22px 22px;
+        -webkit-mask-image: radial-gradient(circle at 100% 0%, #000, transparent 60%);
+        mask-image: radial-gradient(circle at 100% 0%, #000, transparent 60%);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .pro-teaser-copy { position: relative; z-index: 1; }
+      .pro-teaser-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(232, 180, 90, 0.12);
+        border: 1px solid rgba(232, 180, 90, 0.38);
+        color: #e8b45a;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .pro-teaser-eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #e8b45a;
+        box-shadow: 0 0 10px #e8b45a;
+      }
+      .pro-teaser h2 {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(32px, 4.4vw, 46px);
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin: 16px 0 12px;
+        color: #f1f5f9;
+      }
+      .pro-teaser h2 span { color: #e8b45a; }
+      .pro-teaser p {
+        color: #9aa8ba;
+        font-size: 15.5px;
+        line-height: 1.7;
+        max-width: 560px;
+        margin: 0 0 20px;
+      }
+      .pro-teaser-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+      .pro-teaser-chips span {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid #2c313b;
+        background: rgba(22, 24, 29, 0.75);
+        color: #c7d0dc;
+        font-size: 12.5px;
+      }
+      .pro-teaser-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .pro-teaser-actions .btn-pro {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #f3c977, #d99a3a);
+        color: #1a1205;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        box-shadow: 0 10px 28px rgba(232, 180, 90, 0.26);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .pro-teaser-actions .btn-pro:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(232, 180, 90, 0.34); }
+      .pro-teaser-actions .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 1px solid #2c313b;
+        background: #16181d;
+        color: #f1f5f9;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      .pro-teaser-price { position: relative; z-index: 1; text-align: center; }
+      .pro-teaser-price .label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #1a1205;
+        background: linear-gradient(135deg, #f3c977, #d99a3a);
+        padding: 5px 12px;
+        border-radius: 999px;
+        display: inline-block;
+        margin-bottom: 14px;
+      }
+      .pro-teaser-price .amount {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(38px, 5vw, 54px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        color: #f1f5f9;
+      }
+      .pro-teaser-price .amount small {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #9aa8ba;
+        letter-spacing: 0;
+      }
+      .pro-teaser-price .delivered { color: #e8b45a; font-weight: 700; font-size: 14px; margin-top: 8px; }
+      .pro-teaser-price .terms { color: #9aa8ba; font-size: 12.5px; margin-top: 10px; line-height: 1.6; }
+      @media (max-width: 860px) {
+        .pro-teaser-card { grid-template-columns: 1fr; text-align: center; padding: 34px 24px; }
+        .pro-teaser p { margin-left: auto; margin-right: auto; }
+        .pro-teaser-chips, .pro-teaser-actions { justify-content: center; }
+      }
+    </style>
+    <div class="pro-teaser-card">
+      <div class="pro-teaser-copy">
+        <span class="pro-teaser-eyebrow">New series</span>
+        <h2>Meet A-OBD <span>Pro</span></h2>
+        <p>Service-centre-grade diagnostics in your pocket. Plug the Pro unit into the boot OBD port, connect over Wi-Fi and run 5-ECU scans, 14S/16S cell analysis, BMS recovery, guided switch tests and raw CAN tools from any Android phone.</p>
+        <div class="pro-teaser-chips">
+          <span>5-ECU auto scan</span>
+          <span>BMS recovery</span>
+          <span>Live CAN charts</span>
+          <span>Offline workshop mode</span>
+        </div>
+        <div class="pro-teaser-actions">
+          <a class="btn-pro" href="pro.html">Explore A-OBD Pro &rarr;</a>
+          <a class="btn-ghost" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy Pro</a>
+        </div>
+      </div>
+      <div class="pro-teaser-price">
+        <span class="label">Pro kit</span>
+        <div class="amount">&#8377;3,999 <small>+ shipping</small></div>
+        <div class="delivered">&#8377;4,160 delivered</div>
+        <div class="terms">Hardware + Android app<br>1st year subscription free<br>&#8377;499/year from year 2</div>
       </div>
     </div>
   </div>
@@ -1425,6 +1601,7 @@
         <nav class="sf-col">
           <h4>Product</h4>
           <a href="./#versions">Order A-OBD</a>
+          <a href="pro.html">A-OBD Pro (new)</a>
           <a href="./#features">Features &amp; demos</a>
           <a href="guide.html">How to use guide</a>
           <a href="demo.html">Demo video</a>
