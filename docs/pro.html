@@ -305,6 +305,44 @@
     .step h3 { font-size: 19px; margin-bottom: 8px; }
     .step p { color: var(--muted); font-size: 14.5px; }
 
+    /* ---------- Video guides ---------- */
+    .guide-card { display: flex; flex-direction: column; gap: 12px; }
+    .guide-thumb {
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, #1a1e25, #0e1116);
+      display: grid;
+      place-items: center;
+      color: var(--pro);
+      position: relative;
+      overflow: hidden;
+    }
+    .guide-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(232, 180, 90, .16) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: .6;
+    }
+    .guide-thumb .play {
+      position: relative;
+      z-index: 1;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid var(--pro-border);
+      background: rgba(232, 180, 90, .12);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      padding-left: 3px;
+    }
+    .guide-card h3 { font-size: 18px; }
+    .guide-card p { color: var(--muted); font-size: 14px; }
+    .guide-card .soon { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pro); }
+
     /* ---------- Feature grid ---------- */
     .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     @media (max-width: 1040px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -395,6 +433,45 @@
     .pro-footer nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; }
     .pro-footer nav a:hover { color: var(--text); }
     .pro-footer .bottom { grid-column: 1 / -1; border-top: 1px solid var(--border); margin-top: 14px; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+
+    /* ---------- Order consent modal ---------- */
+    .consent-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 6, 9, .78);
+      backdrop-filter: blur(6px);
+    }
+    .consent-overlay.open { display: flex; }
+    .consent-box {
+      width: min(480px, 100%);
+      background: linear-gradient(180deg, #1a1813, #111014);
+      border: 1px solid var(--pro-border);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    }
+    .consent-box h3 { font-size: 24px; margin-bottom: 8px; }
+    .consent-box p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .consent-box label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #d6dee8;
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .consent-box input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--pro); flex: none; }
+    .consent-box a { color: var(--pro); }
+    .consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .consent-actions .btn { flex: 1; justify-content: center; }
+    .consent-actions .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
   </style>
 </head>
 <body>
@@ -410,6 +487,7 @@
         <a href="#features">Features</a>
         <a href="#models">Models</a>
         <a href="#pricing">Pricing</a>
+        <a href="#videos">Videos</a>
         <a href="#faq">FAQ</a>
         <a class="nav-buy" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy Pro</a>
       </nav>
@@ -430,14 +508,15 @@
             <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro &mdash; &#8377;3,999</a>
             <a class="btn" href="#features">Explore features</a>
           </div>
-          <p class="hero-note">First year subscription included &middot; &#8377;499/year from year 2 &middot; &#8377;161 flat shipping</p>
+          <p class="hero-note">Android only &middot; 6-month hardware warranty &middot; first year subscription included</p>
+          <p class="hero-note">Ships in 3&ndash;4 days after order &middot; delivery in 4&ndash;6 days &middot; &#8377;161 flat shipping</p>
           <p class="hero-note" style="opacity:.75;">App screen shown is illustrative &mdash; live values come from your scooter.</p>
           <div class="hero-trust" aria-label="Highlights">
             <span class="trust-chip">5-ECU auto scan</span>
             <span class="trust-chip">14S / 16S cell data</span>
             <span class="trust-chip">BMS recovery</span>
             <span class="trust-chip">Offline workshop mode</span>
-            <span class="trust-chip">Android OTA</span>
+            <span class="trust-chip">6-month warranty</span>
           </div>
         </div>
 
@@ -489,7 +568,7 @@
         <span class="model-chip">Ather 450 Gen 1 &amp; Gen 2</span>
         <span class="model-chip">450X / 450S / Apex</span>
         <span class="model-chip">Rizta</span>
-        <span class="model-chip">Konarc / EL</span>
+        <span class="model-chip">Konark EL</span>
       </div>
     </section>
 
@@ -657,10 +736,12 @@
             <div class="price-total">&#8377;4,160 delivered</div>
             <ul>
               <li>A-OBD Pro hardware unit</li>
-              <li>Android app access</li>
+              <li>Android app access (<strong>Android only</strong>)</li>
+              <li><strong>6-month hardware warranty</strong></li>
               <li>1st year subscription <strong>FREE</strong> (12 months included)</li>
-              <li>Yearly renewal from year 2: <strong>&#8377;499/year</strong></li>
+              <li>Yearly renewal from year 2: <strong>&#8377;499/year</strong>, manual &mdash; no auto-renewal</li>
               <li>Instant UPI/card renewal inside the app</li>
+              <li>Ships in 3&ndash;4 days; delivery in 4&ndash;6 days</li>
             </ul>
             <a class="btn btn-pro btn-buy" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro</a>
             <p class="secure">Secure checkout by Cashfree &middot; By ordering you agree to our <a href="terms.html">Terms</a> and <a href="refunds.html">Refund Policy</a>.</p>
@@ -670,13 +751,14 @@
             <span class="eyebrow">The kit</span>
             <h2>Hardware + app. Ready to scan.</h2>
             <p>A-OBD Pro is a closed-source, commercial diagnostic system. The kit includes the Pro hardware unit and access to the Android app, with the first 12 months of subscription included.</p>
-            <p>From the second year, keep the app and its diagnostics current for &#8377;499/year &mdash; renewed instantly by UPI or card inside the app.</p>
+            <p>From the second year, keep the app and its diagnostics current for &#8377;499/year &mdash; renewed manually by UPI or card inside the app. There is no auto-renewal; if it is not renewed, the app is hard locked until you renew.</p>
             <ul class="mini-list">
               <li>No laptop or proprietary cable required</li>
               <li>Works offline; sync once every 30 days</li>
               <li>Automatic in-app Android OTA updates</li>
               <li>Built for owners, workshops and service teams</li>
             </ul>
+            <p style="margin-top:22px; font-size:14.5px; color:#c7d0dc;">Buying for a workshop or reselling? <a href="mailto:hello@a-obd.in?subject=Bulk%20A-OBD%20Pro%20enquiry" style="color:var(--pro); font-weight:600;">Email us for a bulk quote</a>.</p>
           </div>
         </div>
       </div>
@@ -723,6 +805,40 @@
       </div>
     </section>
 
+    <!-- Video guides -->
+    <section class="section" id="videos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Video guides</span>
+          <h2>Watch it, then do it</h2>
+          <p>Short, step-by-step Pro walkthroughs are being recorded. They will be added here and on the A-OBD YouTube channel.</p>
+        </div>
+        <div class="steps">
+          <div class="step guide-card reveal">
+            <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
+            <span class="soon">Coming soon</span>
+            <h3>Install &amp; connect</h3>
+            <p>Plug into the boot port, join the Pro Wi-Fi network and open the app.</p>
+          </div>
+          <div class="step guide-card reveal">
+            <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
+            <span class="soon">Coming soon</span>
+            <h3>Your first scan</h3>
+            <p>Run the 5-ECU scan, read faults and open cell-level battery data.</p>
+          </div>
+          <div class="step guide-card reveal">
+            <div class="guide-thumb"><span class="play" aria-hidden="true">&#9654;</span></div>
+            <span class="soon">Coming soon</span>
+            <h3>Renewal &amp; updates</h3>
+            <p>Renew the subscription in-app and keep the app updated over the air.</p>
+          </div>
+        </div>
+        <p style="text-align:center; margin-top:26px;">
+          <a class="btn" href="https://www.youtube.com/@A-OBD1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        </p>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section" id="faq">
       <div class="container">
@@ -738,7 +854,7 @@
           </details>
           <details>
             <summary>Which Ather models are supported?</summary>
-            <p>Ather 450 Gen 1 &amp; Gen 2, 450X, 450S, Apex, Rizta and Konarc / EL.</p>
+            <p>Ather 450 Gen 1 &amp; Gen 2, 450X, 450S, Apex, Rizta and Konark EL.</p>
           </details>
           <details>
             <summary>Do I need a laptop or cables?</summary>
@@ -746,7 +862,19 @@
           </details>
           <details>
             <summary>What does the subscription include?</summary>
-            <p>The first 12 months are included with the Pro kit. From year 2, the subscription is &#8377;499/year, renewed instantly by UPI or card inside the app.</p>
+            <p>The first 12 months are included with the Pro kit. From year 2, the subscription is &#8377;499/year, renewed manually by UPI or card inside the app. There is no auto-renewal.</p>
+          </details>
+          <details>
+            <summary>What happens if I don't renew?</summary>
+            <p>The app is hard locked. Diagnostics will not work until the subscription is renewed inside the app. Nothing is charged automatically.</p>
+          </details>
+          <details>
+            <summary>How long does shipping take?</summary>
+            <p>Allow 3&ndash;4 days for the Pro kit to be manufactured and set up, then 4&ndash;6 days for delivery. Courier delays, holidays and remote pin codes can add a few days.</p>
+          </details>
+          <details>
+            <summary>What warranty do I get?</summary>
+            <p>A-OBD Pro hardware carries a 6-month warranty from delivery against manufacturing defects. Water damage, reversed wiring, physical damage, unauthorised modification and misuse of active commands are not covered.</p>
           </details>
           <details>
             <summary>Does it work offline?</summary>
@@ -770,10 +898,14 @@
           </details>
           <details>
             <summary>Is the app available on iOS?</summary>
-            <p>The A-OBD Pro app is built for Android phones.</p>
+            <p>No. The A-OBD Pro app is <strong>Android only</strong> and does not support iOS.</p>
           </details>
           <details>
-            <summary>What about warranty and returns?</summary>
+            <summary>Can I buy for a workshop or in bulk?</summary>
+            <p>Yes. Email <a href="mailto:hello@a-obd.in?subject=Bulk%20A-OBD%20Pro%20enquiry">hello@a-obd.in</a> with the quantity and your location and we will send a quote.</p>
+          </details>
+          <details>
+            <summary>What about returns?</summary>
             <p>See the <a href="shipping.html">shipping</a> and <a href="refunds.html">refunds</a> pages, or email <a href="mailto:hello@a-obd.in">hello@a-obd.in</a> with your order details.</p>
           </details>
         </div>
@@ -789,7 +921,7 @@
           <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro &mdash; &#8377;3,999</a>
           <a class="btn" href="mailto:hello@a-obd.in?subject=A-OBD%20Pro%20question">Ask a question</a>
         </div>
-        <p class="hero-note" style="margin-top:16px;">&#8377;161 flat shipping &middot; 1st year subscription included &middot; &#8377;499/year from year 2</p>
+        <p class="hero-note" style="margin-top:16px;">Android only &middot; 6-month hardware warranty &middot; &#8377;161 flat shipping &middot; 1st year subscription included &middot; &#8377;499/year from year 2</p>
       </div>
     </section>
 
@@ -832,6 +964,22 @@
     </div>
   </footer>
 
+  <!-- Order consent modal -->
+  <div class="consent-overlay" id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="consent-box">
+      <h3 id="consentTitle">Before you order</h3>
+      <p>Please read and accept the terms that apply to A-OBD Pro.</p>
+      <label>
+        <input type="checkbox" id="consentCheck">
+        <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including the <a href="terms.html" target="_blank" rel="noopener">subscription and app licence</a>, and the <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a>.</span>
+      </label>
+      <div class="consent-actions">
+        <button type="button" class="btn" id="consentCancel">Cancel</button>
+        <button type="button" class="btn btn-pro" id="consentContinue" disabled>Continue to checkout</button>
+      </div>
+    </div>
+  </div>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -859,9 +1007,12 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "What is A-OBD Pro?", "acceptedAnswer": { "@type": "Answer", "text": "A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. It pairs a plug-and-play OBD unit with an Android app for 5-ECU scanning, cell-level battery data, BMS recovery, live CAN charts, guided tests and advanced UDS/CAN tools." } },
-      { "@type": "Question", "name": "Which Ather models are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Ather 450 Gen 1 and Gen 2, 450X, 450S, Apex, Rizta and Konarc / EL." } },
+      { "@type": "Question", "name": "Which Ather models are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Ather 450 Gen 1 and Gen 2, 450X, 450S, Apex, Rizta and Konark EL." } },
       { "@type": "Question", "name": "Do I need a laptop or cables?", "acceptedAnswer": { "@type": "Answer", "text": "No. Plug the Pro unit into the scooter's boot OBD port, connect to its Wi-Fi network from an Android phone, and open the app." } },
-      { "@type": "Question", "name": "What does the subscription include?", "acceptedAnswer": { "@type": "Answer", "text": "The first 12 months are included with the Pro kit. From year 2, the subscription is 499 rupees per year, renewed inside the app." } },
+      { "@type": "Question", "name": "What does the subscription include?", "acceptedAnswer": { "@type": "Answer", "text": "The first 12 months are included with the Pro kit. From year 2, the subscription is 499 rupees per year, renewed manually inside the app. There is no auto-renewal." } },
+      { "@type": "Question", "name": "What happens if I don't renew?", "acceptedAnswer": { "@type": "Answer", "text": "The app is hard locked. Diagnostics will not work until the subscription is renewed inside the app. Nothing is charged automatically." } },
+      { "@type": "Question", "name": "How long does shipping take?", "acceptedAnswer": { "@type": "Answer", "text": "Allow 3 to 4 days for the Pro kit to be manufactured and set up, then 4 to 6 days for delivery." } },
+      { "@type": "Question", "name": "What warranty do I get?", "acceptedAnswer": { "@type": "Answer", "text": "A-OBD Pro hardware carries a 6-month warranty from delivery against manufacturing defects." } },
       { "@type": "Question", "name": "Does it work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Diagnostics work without an internet connection. The app needs a quick internet sync once every 30 days." } },
       { "@type": "Question", "name": "Is A-OBD Pro open source?", "acceptedAnswer": { "@type": "Answer", "text": "No. A-OBD Pro is a commercial, closed-source product. Its firmware and Android app are not distributed as source code. The standard A-OBD reader is a separate open-source product." } },
       { "@type": "Question", "name": "How much is shipping?", "acceptedAnswer": { "@type": "Answer", "text": "161 rupees flat shipping. The kit is 3999 rupees, so the delivered total is 4160 rupees." } }
@@ -895,6 +1046,45 @@
         });
       }, { threshold: 0.12 });
       els.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Require Terms acceptance before sending anyone to Cashfree.
+    (function () {
+      var modal = document.getElementById('consentModal');
+      var check = document.getElementById('consentCheck');
+      var go = document.getElementById('consentContinue');
+      var cancel = document.getElementById('consentCancel');
+      var target = null;
+
+      function close() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        target = null;
+        check.checked = false;
+        go.disabled = true;
+      }
+
+      document.querySelectorAll('a[href*="payments.cashfree.com"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          target = link.href;
+          check.checked = false;
+          go.disabled = true;
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          check.focus();
+        });
+      });
+
+      check.addEventListener('change', function () { go.disabled = !check.checked; });
+      cancel.addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+      go.addEventListener('click', function () {
+        if (!check.checked || !target) return;
+        window.open(target, '_blank', 'noopener');
+        close();
+      });
     })();
   </script>
 </body>
