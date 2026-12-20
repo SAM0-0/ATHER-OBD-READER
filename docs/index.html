@@ -79,7 +79,9 @@
       background-attachment: fixed;
     }
     @media (max-width: 768px) {
-      header { background-attachment: scroll; }
+      header { background-attachment: scroll; padding: 56px 16px 72px; }
+      .badges { flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+      .badge { padding: 5px 11px; font-size: 12px; white-space: nowrap; }
     }
     .badges {
       display: flex;
@@ -1892,7 +1894,7 @@
   <script>
     (function() {
       const colors = ['#D61C59', '#E7D84B', '#1B8798', '#4ade80', '#e8a040'];
-      const characterSet = ['✨', '⭐', '🌟', '⚡', '🚗',  '🔋', '🚀', '🏎️', '🏍️', '💨', '🔥'];
+      const characterSet = ['✨', '⭐', '🌟', '🎄', '🎅', '🎁', '❄️', '☃️', '🔔', '🦌', '🍬', '🧦', '🎀'];
       const particleSize = 24;
       const particleCount = 1;
       const gravity = 0.04;
