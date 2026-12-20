@@ -200,6 +200,13 @@
     .btn-primary:hover {
       background: var(--primary-hover);
     }
+    .btn-paused, .btn-paused:hover, .btn-paused:focus {
+      background: rgba(243, 201, 119, 0.07);
+      border-color: rgba(243, 201, 119, 0.45);
+      color: #f3c977;
+      transform: none;
+      cursor: not-allowed;
+    }
 
     /* Sections */
     .section {
@@ -960,7 +967,7 @@
             "itemCondition": "https://schema.org/NewCondition",
             "price": "949",
             "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/OutOfStock",
             "url": "https://a-obd.in/",
             "hasMerchantReturnPolicy": {
               "@type": "MerchantReturnPolicy",
@@ -988,7 +995,7 @@
             "itemCondition": "https://schema.org/NewCondition",
             "price": "1150",
             "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/OutOfStock",
             "url": "https://a-obd.in/",
             "hasMerchantReturnPolicy": {
               "@type": "MerchantReturnPolicy",
@@ -1040,6 +1047,8 @@
   </style>
 </head>
 <body>
+  <!-- Sales pause banner: remove when sales reopen (1 January 2027). -->
+  <div class="sales-bar" role="status" style="position:relative;z-index:210;background:linear-gradient(90deg,#231a09,#33250c 50%,#231a09);border-bottom:1px solid rgba(243,201,119,.4);color:#f3c977;text-align:center;padding:10px 16px;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;font-weight:600;letter-spacing:.2px;line-height:1.5;"><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f3c977;margin-right:8px;vertical-align:middle;box-shadow:0 0 10px rgba(243,201,119,.85);"></span><strong style="color:#ffffff;">Sales paused</strong> &mdash; we&rsquo;re on a break. Orders reopen <strong style="color:#ffffff;">1 January 2027</strong>.</div>
 
 
   <header>
@@ -1050,7 +1059,7 @@
     </div>
     <h1><span class="h1-lockup"><img class="header-logo" src="images/logo-mark.webp" alt="" aria-hidden="true" width="120" height="120" fetchpriority="high"><span class="sr-only">A</span><span class="h1-word">-OBD</span></span><span class="header-sub">Pre-Assembled Plug &amp; Play OBD Reader for Ather 450X, 450S, 450 Plus, Apex, Rizta &amp; Gen 1&ndash;3 — Check Real Battery Health (SOH) at Home</span></h1>
     <div class="header-btn-wrap">
-      <button class="btn btn-primary" onclick="openOrderModal()">Order Now</button>
+      <button class="btn" onclick="openOrderModal()" style="border-color: rgba(243, 201, 119, 0.55); color: #f3c977;">Sales paused &middot; reopens 1 Jan</button>
       <a href="pro.html" class="btn" style="border-color: rgba(232, 180, 90, 0.5); color: #f3c977;">A-OBD Pro</a>
       <a href="guide.html" class="btn">How to Use</a>
       <button class="btn" onclick="openUpdateModal()">How to Update</button>
@@ -1381,7 +1390,7 @@
         </div>
         <div class="pro-teaser-actions">
           <a class="btn-pro" href="pro.html">Explore A-OBD Pro &rarr;</a>
-          <a class="btn-ghost" href="pro.html#pricing">Buy Pro</a>
+          <a class="btn-ghost" href="pro.html#pricing">See Pro pricing</a>
         </div>
       </div>
       <div class="pro-teaser-price">
@@ -1395,8 +1404,12 @@
 
   <div class="cta-section animate-on-scroll" id="versions" style="scroll-margin-top: 90px;">
     <h2 class="section-title" style="margin-bottom: 20px;">Ready to Upgrade Your Ride?</h2>
-    <p class="section-subtitle">ESP32-C3 at ₹949 or ESP32/WROOM at ₹1150 — same plug &amp; play.</p>
-    <button class="btn btn-primary" onclick="openOrderModal()" style="padding: 18px 45px; font-size: 20px;">Order Now</button>
+    <p class="section-subtitle" style="margin-bottom: 26px;">ESP32-C3 at &#8377;949 or ESP32/WROOM at &#8377;1150 &mdash; same plug &amp; play. &#8377;175 flat shipping.</p>
+    <div style="max-width: 580px; margin: 0 auto 26px; padding: 16px 20px; border-radius: 14px; background: rgba(243, 201, 119, 0.08); border: 1px solid rgba(243, 201, 119, 0.35); color: var(--text); font-size: 15.5px; line-height: 1.65;">
+      <strong style="color: #f3c977;">We&rsquo;re on a break &mdash; sales are paused.</strong><br>
+      Orders are closed for now and reopen on <strong>1 January 2027</strong>. Have a question? Email <a href="mailto:hello@a-obd.in" style="color: var(--primary);">hello@a-obd.in</a>.
+    </div>
+    <span class="btn btn-paused" role="status" aria-disabled="true" style="padding: 18px 40px; font-size: 19px;">Sales paused &middot; reopens 1 Jan 2027</span>
   </div>
   <div class="section animate-on-scroll" style="padding-top: 0; padding-bottom: 80px;">
     <style>
@@ -1600,7 +1613,7 @@
         </div>
         <nav class="sf-col">
           <h4>Product</h4>
-          <a href="./#versions">Order A-OBD</a>
+          <a href="./#versions">A-OBD versions &amp; pricing</a>
           <a href="pro.html">A-OBD Pro (new)</a>
           <a href="./#features">Features &amp; demos</a>
           <a href="guide.html">How to use guide</a>
@@ -1631,118 +1644,22 @@
     </div>
   </footer>
 
-  <!-- Order Modal -->
-  <div class="modal-overlay" id="orderModal">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal()">&times;</button>
-      
-      <div id="versionPicker">
-        <h3>Choose Your Version</h3>
-        <p class="subtitle">Same features, pick the chip that suits your build.</p>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <button class="btn btn-primary" onclick="selectVersion('c3')" style="width: 100%; padding: 16px; font-size: 17px;">ESP32-C3 &mdash; &#8377;949</button>
-          <button class="btn btn-primary" onclick="selectVersion('wroom')" style="width: 100%; padding: 16px; font-size: 17px;">ESP32/WROOM &mdash; &#8377;1150</button>
-        </div>
-        <p style="color: var(--muted); font-size: 13px; margin-top: 16px; margin-bottom: 0;">+ &#8377;175 flat shipping on both. Your details are collected securely by Cashfree at checkout.</p>
+  <!-- Order modal: sales paused until 1 January 2027 -->
+  <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal" style="max-width: 520px; text-align: center;">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <div aria-hidden="true" style="width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: rgba(243, 201, 119, 0.1); border: 1px solid rgba(243, 201, 119, 0.4); color: #f3c977;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>
       </div>
-
-      <div id="summaryC3" style="display: none;">
-        <h3>ESP32-C3 Version</h3>
-        <p class="subtitle">Please review your order below.</p>
-<div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left;">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--text); font-size: 15px;">
-            <span>A-OBD Reader (ESP32-C3)</span>
-            <span>&#8377;949</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--muted); font-size: 14px;">
-            <span>Flat Shipping &#128230;</span>
-            <span>&#8377;175</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 16px; font-weight: 700; color: var(--text); font-size: 18px;">
-            <span>Total</span>
-            <span style="color: var(--primary);">&#8377;1124</span>
-          </div>
-        </div>
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; text-align: left;">
-          <p style="margin: 0 0 8px; color: var(--text); font-size: 14px; font-weight: 600;">&#128666; Delivery Timeline:</p>
-          <p style="margin: 0 0 6px; color: var(--muted); font-size: 13px;">&#8226; Assembly and thorough testing takes 2-3 days.</p>
-          <p style="margin: 0; color: var(--muted); font-size: 13px;">&#8226; Shipping takes 4-5 days &mdash; expect delivery in about one week.</p>
-        </div>
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center;">
-<form>
-            <a href="https://payments.cashfree.com/forms/A-OBD-C3" target="_parent">
-              <div class="button-container" style="background: #000; margin: 0 auto;">
-                <div>
-                  <img src="images/cashfree-logo.svg" alt="logo" class="logo-container">
-                </div>
-                <div class="text-container">
-                  <div style="font-family: Arial; color: #fff; margin-bottom: 5px; font-size: 14px;">
-                    BUY A - OBD
-                  </div>
-                  <div style="font-family: Arial; color: #fff; font-size: 10px;">
-                      <span>Powered By Cashfree</span>
-                      <img src="images/cashfree-logo.svg" alt="logo" class="seconday-logo-container">
-                  </div>
-                </div>
-              </div>
-            </a>
-          </form><p style="color: var(--muted); font-size: 12px; margin-top: 15px; margin-bottom: 0; display: flex; align-items: center; justify-content: center; gap: 6px;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            Payments are processed securely via Cashfree
-          </p>
-          <p style="color: var(--muted); font-size: 12px; margin: 12px 0 0;">By continuing you agree to our <a href="terms.html" style="color: var(--primary);">terms &amp; conditions</a> and <a href="refunds.html" style="color: var(--primary);">refund policy</a>.</p>
-        </div>
-        <p style="text-align: center; margin-top: 14px; margin-bottom: 0;"><a href="#versions" onclick="event.preventDefault();backToVersions()" style="color: var(--primary); font-size: 14px;">&larr; Choose a different version</a></p>
+      <h3 id="orderModalTitle">Sales are paused</h3>
+      <p class="subtitle" style="margin-bottom: 18px;">We&rsquo;re on a break until the new year.</p>
+      <p style="color: var(--text); font-size: 15.5px; line-height: 1.7; margin: 0 0 18px;">A-OBD orders are closed for now. Checkout reopens on <strong style="color: #f3c977;">1 January 2027</strong>.</p>
+      <div style="background: rgba(148, 163, 184, 0.07); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 0 0 20px; text-align: left; font-size: 14px; line-height: 1.65; color: var(--muted);">
+        <div style="display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px;"><span style="color: var(--text);">ESP32-C3 version</span><span>&#8377;949 + &#8377;175 shipping</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: var(--text);">ESP32/WROOM version</span><span>&#8377;1150 + &#8377;175 shipping</span></div>
       </div>
-
-      <div id="summaryWroom" style="display: none;">
-        <h3>ESP32/WROOM Version</h3>
-        <p class="subtitle">Please review your order below.</p>
-<div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left;">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--text); font-size: 15px;">
-            <span>A-OBD Reader (ESP32/WROOM)</span>
-            <span>&#8377;1150</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--muted); font-size: 14px;">
-            <span>Flat Shipping &#128230;</span>
-            <span>&#8377;175</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 16px; font-weight: 700; color: var(--text); font-size: 18px;">
-            <span>Total</span>
-            <span style="color: var(--primary);">&#8377;1325</span>
-          </div>
-        </div>
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; text-align: left;">
-          <p style="margin: 0 0 8px; color: var(--text); font-size: 14px; font-weight: 600;">&#128666; Delivery Timeline:</p>
-          <p style="margin: 0 0 6px; color: var(--muted); font-size: 13px;">&#8226; Assembly and thorough testing takes 2-3 days.</p>
-          <p style="margin: 0 0 10px; color: var(--muted); font-size: 13px;">&#8226; Shipping takes 4-5 days.</p>
-        </div>
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center;">
-<form>
-            <a href="https://payments.cashfree.com/forms/A-OBD-WROOM" target="_parent">
-              <div class="button-container" style="background: #000; margin: 0 auto;">
-                <div>
-                  <img src="images/cashfree-logo.svg" alt="logo" class="logo-container">
-                </div>
-                <div class="text-container">
-                  <div style="font-family: Arial; color: #fff; margin-bottom: 5px; font-size: 14px;">
-                    BUY A - OBD
-                  </div>
-                  <div style="font-family: Arial; color: #fff; font-size: 10px;">
-                      <span>Powered By Cashfree</span>
-                      <img src="images/cashfree-logo.svg" alt="logo" class="seconday-logo-container">
-                  </div>
-                </div>
-              </div>
-            </a>
-          </form><p style="color: var(--muted); font-size: 12px; margin-top: 15px; margin-bottom: 0; display: flex; align-items: center; justify-content: center; gap: 6px;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            Payments are processed securely via Cashfree
-          </p>
-          <p style="color: var(--muted); font-size: 12px; margin: 12px 0 0;">By continuing you agree to our <a href="terms.html" style="color: var(--primary);">terms &amp; conditions</a> and <a href="refunds.html" style="color: var(--primary);">refund policy</a>.</p>
-        </div>
-        <p style="text-align: center; margin-top: 14px; margin-bottom: 0;"><a href="#versions" onclick="event.preventDefault();backToVersions()" style="color: var(--primary); font-size: 14px;">&larr; Choose a different version</a></p>
-      </div>
+      <p style="color: var(--muted); font-size: 14px; margin: 0 0 22px;">Questions about an existing order? Email <a href="mailto:hello@a-obd.in" style="color: var(--primary);">hello@a-obd.in</a>.</p>
+      <button class="btn" onclick="closeModal()" style="width: 100%;">Got it</button>
     </div>
   </div>
 
@@ -1884,18 +1801,6 @@
       revealOnScreen();
     });
 
-    /* Footer "Order A-OBD" -> open the picker when we are on the page that has it */
-    document.querySelectorAll('a[href$="#versions"]').forEach(a => {
-      a.addEventListener('click', (e) => {
-        const modal = document.getElementById('orderModal');
-        if (!modal) return;              // other pages: navigate to /#versions instead
-        e.preventDefault();
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        if (window.history.replaceState) window.history.replaceState(null, null, '#versions');
-      });
-    });
-
     /* Modals */
     const orderModal = document.getElementById('orderModal');
     const updateModal = document.getElementById('updateModal');
@@ -1945,21 +1850,9 @@
     }
 
     function openOrderModal() {
-      const btn = event.currentTarget;
       orderModal.classList.add('active');
       document.body.style.overflow = 'hidden';
       window.AOBD_FX.set(true);
-      zapButton(btn); // decorative; no longer delays the modal by 500ms
-    }
-    function selectVersion(v) {
-      document.getElementById('versionPicker').style.display = 'none';
-      document.getElementById('summaryC3').style.display = v === 'c3' ? 'block' : 'none';
-      document.getElementById('summaryWroom').style.display = v === 'wroom' ? 'block' : 'none';
-    }
-    function backToVersions() {
-      document.getElementById('summaryC3').style.display = 'none';
-      document.getElementById('summaryWroom').style.display = 'none';
-      document.getElementById('versionPicker').style.display = 'block';
     }
     function openUpdateModal() {
       updateModal.classList.add('active');
@@ -1971,7 +1864,6 @@
       updateModal.classList.remove('active');
       document.body.style.overflow = '';
       window.AOBD_FX.set(false);
-      backToVersions();
     }
     // Background click-to-close removed to prevent accidental closure during payment.
   </script>

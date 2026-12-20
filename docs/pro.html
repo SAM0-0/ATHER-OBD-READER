@@ -115,6 +115,13 @@
       font-weight: 700;
       box-shadow: 0 6px 18px rgba(232, 180, 90, .22);
     }
+    .nav-buy.nav-paused {
+      background: var(--pro-soft);
+      color: var(--pro) !important;
+      border: 1px solid var(--pro-border);
+      box-shadow: none;
+      cursor: default;
+    }
     @media (max-width: 820px) {
       .nav-links a:not(.nav-buy) { display: none; }
     }
@@ -173,6 +180,15 @@
       box-shadow: 0 10px 28px rgba(232, 180, 90, .26);
     }
     .btn-pro:hover { box-shadow: 0 14px 34px rgba(232, 180, 90, .34); }
+    .btn-pro.btn-paused,
+    .btn-pro.btn-paused:hover {
+      background: var(--pro-soft);
+      color: var(--pro);
+      border-color: var(--pro-border);
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
     .hero-note { color: var(--muted); font-size: 13px; margin-top: 14px; }
     .hero-trust { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 24px; }
     .trust-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: rgba(22,24,29,.7); color: #c7d0dc; font-size: 12px; }
@@ -394,6 +410,19 @@
     .btn-buy { width: 100%; padding: 16px; font-size: 17px; }
     .secure { text-align: center; color: var(--muted); font-size: 12px; margin-top: 12px; }
     .secure a { color: var(--pro); }
+    .pause-note {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: var(--pro-soft);
+      border: 1px solid var(--pro-border);
+      color: #f3deb0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      text-align: center;
+    }
+    .pause-note strong { color: var(--pro); }
     .pricing-copy h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 10px 0 16px; }
     .pricing-copy p { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
     .pricing-copy .mini-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
@@ -446,45 +475,6 @@
     .pro-footer nav a:hover { color: var(--text); }
     .pro-footer .bottom { grid-column: 1 / -1; border-top: 1px solid var(--border); margin-top: 14px; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
 
-    /* ---------- Order consent modal ---------- */
-    .consent-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(4, 6, 9, .78);
-      backdrop-filter: blur(6px);
-    }
-    .consent-overlay.open { display: flex; }
-    .consent-box {
-      width: min(480px, 100%);
-      background: linear-gradient(180deg, #1a1813, #111014);
-      border: 1px solid var(--pro-border);
-      border-radius: 22px;
-      padding: 30px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
-    }
-    .consent-box h3 { font-size: 24px; margin-bottom: 8px; }
-    .consent-box p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-    .consent-box label {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      color: #d6dee8;
-      font-size: 14px;
-      line-height: 1.55;
-      margin-bottom: 20px;
-      cursor: pointer;
-    }
-    .consent-box input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--pro); flex: none; }
-    .consent-box a { color: var(--pro); }
-    .consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .consent-actions .btn { flex: 1; justify-content: center; }
-    .consent-actions .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
-
     /* ---------- Video modal ---------- */
     .video-overlay {
       position: fixed;
@@ -527,6 +517,8 @@
   </style>
 </head>
 <body>
+  <!-- Sales pause banner: remove when sales reopen (1 January 2027). -->
+  <div class="sales-bar" role="status" style="position:relative;z-index:210;background:linear-gradient(90deg,#231a09,#33250c 50%,#231a09);border-bottom:1px solid rgba(243,201,119,.4);color:#f3c977;text-align:center;padding:10px 16px;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;font-weight:600;letter-spacing:.2px;line-height:1.5;"><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f3c977;margin-right:8px;vertical-align:middle;box-shadow:0 0 10px rgba(243,201,119,.85);"></span><strong style="color:#ffffff;">Sales paused</strong> &mdash; we&rsquo;re on a break. Orders reopen <strong style="color:#ffffff;">1 January 2027</strong>.</div>
 
   <header class="pro-nav">
     <div class="container">
@@ -541,7 +533,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#videos">Videos</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-buy" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy Pro</a>
+        <span class="nav-buy nav-paused" aria-disabled="true">Sales paused</span>
       </nav>
     </div>
   </header>
@@ -557,11 +549,12 @@
           <p class="hero-kicker">Wireless Ather EV diagnostic tool</p>
           <p class="hero-lede">Plug the A-OBD Pro unit into the boot OBD port, connect over Wi-Fi, and turn any Android phone into a service-centre-grade scanner. No laptop. No messy cables.</p>
           <div class="hero-actions">
-            <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro &mdash; &#8377;3,999</a>
+            <span class="btn btn-pro btn-paused" aria-disabled="true">Sales paused &middot; reopens 1 Jan 2027</span>
             <a class="btn" href="#features">Explore features</a>
           </div>
+          <p class="hero-note" style="color:#f3c977; font-weight:600;">We&rsquo;re on a break &mdash; orders are closed and reopen on 1 January 2027.</p>
           <p class="hero-note">Android only &middot; 6-month hardware warranty &middot; first year subscription included</p>
-          <p class="hero-note">Ships in 3&ndash;4 days after order &middot; delivery in 4&ndash;6 days &middot; &#8377;161 flat shipping</p>
+          <p class="hero-note">Once orders reopen: ships in 3&ndash;4 days &middot; delivery in 4&ndash;6 days &middot; &#8377;161 flat shipping</p>
           <p class="hero-note" style="opacity:.75;">Screenshot from the real A-OBD Pro app.</p>
           <div class="hero-trust" aria-label="Highlights">
             <span class="trust-chip">5-ECU auto scan</span>
@@ -753,6 +746,8 @@
           <p>One kit, one subscription, every diagnostic. No per-scan fees and no laptop required.</p>
         </div>
 
+        <div class="pause-note"><strong>Sales paused</strong> &mdash; we&rsquo;re on a break. Checkout is closed and orders reopen on <strong>1 January 2027</strong>.</div>
+
         <div class="pricing-wrap">
           <div class="price-card reveal">
             <div class="price-label">A-OBD Pro Kit</div>
@@ -767,8 +762,8 @@
               <li>Instant UPI/card renewal inside the app</li>
               <li>Ships in 3&ndash;4 days; delivery in 4&ndash;6 days</li>
             </ul>
-            <a class="btn btn-pro btn-buy" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro</a>
-            <p class="secure">Secure checkout by Cashfree &middot; By ordering you agree to our <a href="terms.html">Terms</a> and <a href="refunds.html">Refund Policy</a>.</p>
+            <span class="btn btn-pro btn-buy btn-paused" aria-disabled="true">Sales paused &middot; reopens 1 Jan 2027</span>
+            <p class="secure">Checkout is closed until 1 January 2027 &middot; By ordering you agree to our <a href="terms.html">Terms</a> and <a href="refunds.html">Refund Policy</a>.</p>
           </div>
 
           <div class="pricing-copy reveal">
@@ -823,7 +818,7 @@
               <li>Offline workshop mode and Android OTA</li>
             </ul>
             <div class="price-line">&#8377;3,999 <small>+ &#8377;161 shipping</small></div>
-            <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro</a>
+            <a class="btn btn-pro" href="#pricing">See Pro pricing</a>
           </div>
         </div>
       </div>
@@ -880,6 +875,10 @@
           <p>Everything you need to know before ordering the Pro kit.</p>
         </div>
         <div class="faq">
+          <details open>
+            <summary>Can I order right now?</summary>
+            <p>Not right now &mdash; sales are paused while we take a short break. Orders reopen on <strong>1 January 2027</strong>. If you have a question in the meantime, email <a href="mailto:hello@a-obd.in">hello@a-obd.in</a>.</p>
+          </details>
           <details>
             <summary>What is A-OBD Pro?</summary>
             <p>A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. It pairs a plug-and-play OBD unit with an Android app for 5-ECU scanning, cell-level battery data, BMS recovery, live CAN charts, guided tests and advanced UDS/CAN tools.</p>
@@ -950,7 +949,7 @@
         <h2>Scan like a service centre.</h2>
         <p>One wireless unit. One Android app. Every major system on the scooter, from cell-level battery health to BMS recovery and raw CAN tools.</p>
         <div class="hero-actions">
-          <a class="btn btn-pro" href="https://payments.cashfree.com/forms/A-OBD-PRO" target="_blank" rel="noopener">Buy A-OBD Pro &mdash; &#8377;3,999</a>
+          <span class="btn btn-pro btn-paused" aria-disabled="true">Sales paused &middot; reopens 1 Jan 2027</span>
           <a class="btn" href="mailto:hello@a-obd.in?subject=A-OBD%20Pro%20question">Ask a question</a>
         </div>
         <p class="hero-note" style="margin-top:16px;">Android only &middot; 6-month hardware warranty &middot; &#8377;161 flat shipping &middot; 1st year subscription included &middot; &#8377;499/year from year 2</p>
@@ -997,22 +996,6 @@
     </div>
   </footer>
 
-  <!-- Order consent modal -->
-  <div class="consent-overlay" id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
-    <div class="consent-box">
-      <h3 id="consentTitle">Before you order</h3>
-      <p>Please read and accept the terms that apply to A-OBD Pro.</p>
-      <label>
-        <input type="checkbox" id="consentCheck">
-        <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including the <a href="terms.html" target="_blank" rel="noopener">subscription and app licence</a>, and the <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a>.</span>
-      </label>
-      <div class="consent-actions">
-        <button type="button" class="btn" id="consentCancel">Cancel</button>
-        <button type="button" class="btn btn-pro" id="consentContinue" disabled>Continue to checkout</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Activation video modal -->
   <div class="video-overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="A-OBD Pro activation video">
     <div class="video-box">
@@ -1039,7 +1022,7 @@
       "url": "https://a-obd.in/pro.html",
       "priceCurrency": "INR",
       "price": "3999",
-      "availability": "https://schema.org/InStock",
+      "availability": "https://schema.org/OutOfStock",
       "itemCondition": "https://schema.org/NewCondition",
       "seller": { "@type": "Organization", "name": "A-OBD" }
     }
@@ -1050,6 +1033,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      { "@type": "Question", "name": "Can I order right now?", "acceptedAnswer": { "@type": "Answer", "text": "Not right now - sales are paused while we take a short break. Orders reopen on 1 January 2027. If you have a question in the meantime, email hello@a-obd.in." } },
       { "@type": "Question", "name": "What is A-OBD Pro?", "acceptedAnswer": { "@type": "Answer", "text": "A-OBD Pro is a closed-source, all-in-one wireless diagnostic scanner for Ather scooters. It pairs a plug-and-play OBD unit with an Android app for 5-ECU scanning, cell-level battery data, BMS recovery, live CAN charts, guided tests and advanced UDS/CAN tools." } },
       { "@type": "Question", "name": "Which Ather models are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Ather 450 Gen 1 and Gen 2, 450X, 450S, Apex, Rizta and Konark EL." } },
       { "@type": "Question", "name": "Do I need a laptop or cables?", "acceptedAnswer": { "@type": "Answer", "text": "No. Plug the Pro unit into the scooter's boot OBD port, connect to its Wi-Fi network from an Android phone, and open the app." } },
@@ -1090,45 +1074,6 @@
         });
       }, { threshold: 0.12 });
       els.forEach(function (el) { io.observe(el); });
-    })();
-
-    // Require Terms acceptance before sending anyone to Cashfree.
-    (function () {
-      var modal = document.getElementById('consentModal');
-      var check = document.getElementById('consentCheck');
-      var go = document.getElementById('consentContinue');
-      var cancel = document.getElementById('consentCancel');
-      var target = null;
-
-      function close() {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-        target = null;
-        check.checked = false;
-        go.disabled = true;
-      }
-
-      document.querySelectorAll('a[href*="payments.cashfree.com"]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          e.preventDefault();
-          target = link.href;
-          check.checked = false;
-          go.disabled = true;
-          modal.classList.add('open');
-          document.body.style.overflow = 'hidden';
-          check.focus();
-        });
-      });
-
-      check.addEventListener('change', function () { go.disabled = !check.checked; });
-      cancel.addEventListener('click', close);
-      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
-      go.addEventListener('click', function () {
-        if (!check.checked || !target) return;
-        window.open(target, '_blank', 'noopener');
-        close();
-      });
     })();
 
     // Activation video modal
